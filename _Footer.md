@@ -28,18 +28,18 @@ ssh-keygen
 /home/sarah/.ssh/id_rsa 
 #(passphrase=password)
 ```
-    * Step 2- Copy Public Key to the Ubuntu Server
+Step 2- Copy Public Key to the Ubuntu Server
 ```
 #ip a
 #ssh-copy-id sarah@10.0.17.17
 ```
-    * Step 3- Log in to the Remote Server
-      * To log in to a remote server, input the command: 
+Step 3- Log in to the Remote Server
+To log in to a remote server, input the command: 
 ```
 ssh sarah@172.16.50.3
 exit 
 ```
-    * Step 4- Disable Password Authentication
+Step 4- Disable Password Authentication
 ```
 sudo nano /etc/ssh/sshd_config
 ```
@@ -47,5 +47,17 @@ Search the file and find the PasswordAuthentication option.
 Edit the file and change the value to no.
 ```
 sudo systemctl restart ssh
-ssh sarah@10.0.17.117
 ```
+on fw01 
+```
+set service ssh listen-address 10.0.17.117
+commit
+```
+on rw01, to copy public key on vyos/fw01
+```
+ssh vyos@10.0.17.117
+exit
+cd .ssh
+scp id_rsa.pub vyos@10.0.17.117:/config/auth
+```
+
