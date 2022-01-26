@@ -60,4 +60,15 @@ exit
 cd .ssh
 scp id_rsa.pub vyos@10.0.17.117:/config/auth
 ```
+* Add a named administrative user that can login from fw01 via SSH Key
+  *On fw01 
+```
+configure
+set system login user sarah authentication plaintext-password password
+commit
+save
+```
+## log01: Log Organization
+* Custom rsyslog drop in file
+Open log01
 
