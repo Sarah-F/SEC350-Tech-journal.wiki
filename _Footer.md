@@ -92,3 +92,34 @@ save
 * Custom rsyslog drop in file
 Open log01
 
+```
+sudo -i
+nano /etc/rsyslog.conf
+#Uncomment 4 lines: 2 under Provides UDP syslog reception and 2 under UDP syslog reception
+cd /etc/rsyslog.d/
+wget https://raw.githubusercontent.com/gmcyber/sec350-share/main/03-sec350.conf
+cat 03-sec350.conf
+```
+
+*Restart rsyslog and test
+* still on log01
+
+```
+systemctl restart rsyslog
+cd /var/log
+mkdir remote-syslog
+cd
+cd /etc/rsyslog.d/
+ls -lR --color /var/log/remote-syslog/
+cat /var/log/remote-syslog/web01-sarah/2022.01.22.SEC350.log
+```
+
+#can't cat, troubleshooting
+
+```
+sudo getenforce
+sudo setenforce 0
+sudo service rsyslog restart
+pwd
+cd /var/log/remote-syslog
+```
