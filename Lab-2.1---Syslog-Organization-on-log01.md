@@ -1,4 +1,4 @@
-# Lab 2.1 - Syslog Organization on log01 -- new page
+# Lab 2.1 - Syslog Organization on log01
 ## vyos prep
 * Change your vyos default password, do this BEFORE turning on SSH!
   * Go to fw01 vm and type the following
