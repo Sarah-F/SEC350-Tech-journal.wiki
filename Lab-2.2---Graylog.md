@@ -18,7 +18,6 @@ sudo systemctl daemon-reload
 sudo systemctl enable graylog-server.service
 sudo systemctl start graylog-server.service
 sudo systemctl --type=service --state=active | grep graylog
-
 ```
 
 go to rw01
