@@ -1,3 +1,4 @@
+```
 Lab 1.1 - Routing and DMZ
 Firewall (VYOS) Tech Journal
 
@@ -238,3 +239,4 @@ From rw01, use a SSH session to login to web01, from that SSH session login to l
 go to rw01 and open terminal
 #ssh sarah@172.16.50.3
 #ssh sarah@172.16.50.5
+```
