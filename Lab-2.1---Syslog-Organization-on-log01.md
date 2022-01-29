@@ -102,24 +102,72 @@ cat 03-sec350.conf
 ```
 
 *Restart rsyslog and test
-* still on log01
-
+on log01
 ```
 systemctl restart rsyslog
-cd /var/log
-mkdir remote-syslog
-cd
-cd /etc/rsyslog.d/
+```
+
+on web01
+```
+logger -t SEC350 Testing web01->log01 cystom rsyslog configuration
+```
+
+on log01 (change 2022.01.28 to whatever date you did the logger)
+```
 ls -lR --color /var/log/remote-syslog/
-cat /var/log/remote-syslog/web01-sarah/2022.01.22.SEC350.log
+cat /var/log/remote-syslog/web01-sarah/2022.01.28.SEC350.log
 ```
 
-#can't cat, troubleshooting
+Deliverable 2.  Provide a screenshot that shows steps 3 and 4 from above.
 
+##web01: Logging Authorization Events
+go to web01
 ```
-sudo getenforce
-sudo setenforce 0
-sudo service rsyslog restart
-pwd
-cd /var/log/remote-syslog
+sudo nano /etc/rsyslog.d/sec350.conf
+#add the following code...
+authpriv.* @172.16.50.5
+^X
+Y
+```
+
+* rw01->ssh->web01
+go to rw01
+```
+ssh sarah@172.16.50.3
+exit
+ssh sarah@172.16.50.3
+#put the wrong password
+```
+Deliverable 3.  Take a screenshot showing the failed login from your rw01 linux system.
+
+on web01
+```
+sudo systemctl restart rsyslog
+```
+on log01
+```
+systemctl restart rsyslog
+cd
+cd /var/log/remote-syslog/web01-sarah
+cat /var/log/remote-syslog/web01-sarah/#sshd*.log
+#asterisks replace dates/ the 200.01.28 part
+```
+
+## fw01: Logging Authorization Events
+on vyos, go back to fw01
+```
+configure
+set system syslog host 172.16.50.5 facility authpriv level info
+commit
+save
+exit
+exit
+```
+log back into fw01 but make a mistake during logging in
+then On log01, install the "tree package" using yum.
+on log01
+```
+cd
+yum install tree -y
+tree /var/log/remote-syslog/
 ```
