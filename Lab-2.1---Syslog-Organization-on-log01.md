@@ -70,6 +70,7 @@ commit
 ```
 
 on rw01, to copy public key on vyos/fw01
+use vyos user
 
 ```
 ssh vyos@10.0.17.117
