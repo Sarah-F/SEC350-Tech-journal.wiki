@@ -1,7 +1,7 @@
 # Lab 2.2 - Graylog
 On log01
 
-install graylog 
+## Installation 
 https://docs.graylog.org/docs/centos 
 
 ### Install Java
@@ -99,7 +99,6 @@ sudo setsebool -P httpd_can_network_connect 1
 sudo semanage port -a -t http_port_t -p tcp 9000
 sudo semanage port -a -t http_port_t -p tcp 9200
 sudo semanage port -a -t mongod_port_t -p tcp 27017
-
 ```
 
 ### Open webpage on rw01
@@ -107,3 +106,9 @@ go to rw01
 open chrome
 enter 172.168.50.5:9000
 login user=admin, pass=password
+
+
+## Graylog as a Syslog Server
+```
+
+```
