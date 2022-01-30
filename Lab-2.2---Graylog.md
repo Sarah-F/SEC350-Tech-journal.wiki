@@ -62,7 +62,10 @@ sudo systemctl --type=service --state=active | grep elasticsearch
 sudo rpm -Uvh https://packages.graylog2.org/repo/packages/graylog-4.2-repository_latest.rpm
 sudo yum install graylog-server graylog-enterprise-plugins graylog-integrations-plugins graylog-enterprise-integrations-plugins
 nano /etc/graylog/server/server.conf
+#go to the line that says http_bind_address=127.0.0.1:9000, under that type
+http_bind_address=172.16.50.5:9000
 ^x
+y
 ```
 Go to rw01
 ```
@@ -83,7 +86,6 @@ go back to log01
 ```
 sudo firewall-cmd --zone=public --add-port=9000/tcp --permanent
 sudo firewall-cmd --reload
-http_bind_address=172.16.50.5:9000
 sudo systemctl daemon-reload
 sudo systemctl enable graylog-server.service
 sudo systemctl start graylog-server.service
@@ -103,4 +105,5 @@ sudo semanage port -a -t mongod_port_t -p tcp 27017
 ### Open webpage on rw01
 go to rw01
 open chrome
-enter 172.168.50.5:9000/gettingstarted
+enter 172.168.50.5:9000
+login user=admin, pass=password
