@@ -109,6 +109,44 @@ login user=admin, pass=password
 
 
 ## Graylog as a Syslog Server
+* Go to rw01
+* On the 172.16.50.5 webpage
+* Go to the menu on the top right hand corner, click system, click inputs or go to the webbrowser and type 172.16.50.5:9000/system/inputs
+* Go to drop down menu for select inputs
+* Select syslog-udp
+* select launch input
+* -- = stuff that remained the same
+* Title: syslog-udp
+* --Allow override date: true
+* --bind address: 0.0.0.0
+* --expand structured data: false
+* --number worker threads: 2
+* --override source: <empty>
+* Port: 1541
+* --recv buffer size: 262144
+* Store full message: true
+* save
+
+go to log01
+```
+sudo firewall-cmd --zone=public --add-port=1514/udp --permanent
+sudo firewall-cmd --reload
 ```
 
+## Changing the Ports on the syslog clients to point to graylog
+go to web01
 ```
+sudo nano /etc/rsyslog.d/sec350.conf
+#add :1514 to the end of both lines
+^x
+y
+cat /etc/rsyslog.d/sec350.conf
+```
+
+## Repeat initial logger test
+go to rw01
+try to ssh into web01, use the wrong password
+```
+ssh sarah@172.16.50.3
+```
+After failing to ssh, scroll tosyslog-udp, click show recieved messages
