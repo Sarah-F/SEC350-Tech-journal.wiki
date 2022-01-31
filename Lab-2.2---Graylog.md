@@ -143,10 +143,16 @@ y
 cat /etc/rsyslog.d/sec350.conf
 ```
 
+go to web01
+```
+systemctl restart rsyslog
+```
+
 ## Repeat initial logger test
 go to rw01
 try to ssh into web01, use the wrong password
 ```
 ssh sarah@172.16.50.3
 ```
-After failing to ssh, scroll tosyslog-udp, click show recieved messages
+
+After failing to ssh, scroll to syslog-udp, click show received messages
