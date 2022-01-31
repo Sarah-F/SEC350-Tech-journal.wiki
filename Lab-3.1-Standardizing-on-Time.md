@@ -64,4 +64,5 @@ Go to rw01
 ```
 type datecheck in the search box
 select 15 minutes on the clock drop down
+you can also type in utc now on chrome in rw01
 ```
