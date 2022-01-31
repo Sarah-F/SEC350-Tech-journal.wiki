@@ -61,8 +61,6 @@ sudo cat /var/log/messages | grep datecheck
 
 Deliverable 4.  Find the entry in graylog and provide a screenshot similar to the one below.  Note that graylog is smart enough to convert the new time format to UTC, you can quickly check this by adding 5 hours to the current EST time.  Google also works.
 Go to rw01
-```
-type datecheck in the search box
-select 15 minutes on the clock drop down
-you can also type in utc now on chrome in rw01
-```
+* type datecheck in the search box
+* select 15 minutes on the clock drop down
+* you can also type in utc now on chrome in rw01
