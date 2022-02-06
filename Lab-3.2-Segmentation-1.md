@@ -158,12 +158,19 @@ Deliverable 3.  On log01, provide a screenshot similar to the one below showing:
 ```
 ping -c 1 172.16.200.2
 ping -c 1 google.com
+#failed
 tracepath -m4 champlain.edu
 # i used traceroute bcuz tracepath wasn't working
 ```
 
 SHIT GOT FUCKED UP, WAITING FOR ADVICE, MOVING ON IN THE MEANTIME
 
+## web01 to log01 fails
+* A ping from web01 to your new wks01 IP Address fails. This is because the route is unknown. The answer lies in the fact that web01’s default gateway is not directly connected to the MGMT network, and has no idea how to route packets to it.  You can confirm this with a traceroute to 172.16.200.10. Packets just head right out of the network when they should turn right at 172.16.150.2, and go to the LAN interface of the fw-mgmt router. Time for another static route, but on the firewall this time.  
+* on web01
+```
+ping -c1 172.16.200.10
+```
 
 ## fw01 static route:
 * Since the route from log01, which is now behind the mgmt firewall, is unknown, anything not on the mgmt network doesn't have a direct connectioon to mgmt. To allow devices to communicate with mgmt, set a static route.
@@ -175,6 +182,11 @@ set protocols static route 172.16.200.0/28 next-hop 172.16.150.3
 commit
 save
 ```
-
+Deliverable 4.  A screenshot similar to the one below that shows a ping from web01 to log01.
+* Go to web01
+```
+ping -c3 172.16.200.10
+```
+SHIT GOT FUCKED UP, WAITING FOR ADVICE, MOVING ON IN THE MEANTIME
 
 
