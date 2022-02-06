@@ -130,6 +130,8 @@ DNS: 172.16.200.2
 *use the reboot command
 
 ## fw-mgmt NAT and DNS configuration
+* At this point, all you will be able to do is ping your new default gateway from log01.  We need to configure fw-mgmt to provide NAT services for the SEC350-MGMT network in very much the same way we configured NAT for the DMZ and LAN networks on fw01.  Extrapolate from what you have already done on fw01 to:
+
 * Create NAT source rules and DNS forwarding for the MGMT Network.
 * go to fw-mgmt
 ```
