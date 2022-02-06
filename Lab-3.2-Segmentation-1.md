@@ -71,9 +71,87 @@ ping -n 1 champlain.edu
 * Set network adapter 1 to LAN
 * Set network adapter 2 to MGMT
 * Configuring Hostname:
-```configure
+```
+configure
 set system host-name fw-mgmt-sarah
 commit
 save
 exit
+```
+
+Configure your fw-mgmt firewall's hostname with interface descriptions and interface addresses:
+eth0:  LAN-172.16.150.3/24
+eth1:  MGMT-172.16.200.2/28
+
+Set interface descriptions
+```
+configure
+delete interfaces ethernet eth0 address dhcp
+set interfaces ethernet eth0 description SEC350-LAN
+set interfaces ethernet eth1 description SEC350-MGMT
+commit
+save
+exit
+show interfaces
+```
+Set eth0 & eth1 adresses   
+```
+configure
+set interfaces ethernet eth0 address 172.16.150.3/24
+set interfaces ethernet eth1 address 172.16.200.2/28
+commit
+save
+exit
+show interfaces
+```
+Set default gateway and DNS server
+```
+configure
+set protocols static route 0.0.0.0/0 next-hop 172.16.150.3
+set system name-server 172.16.150.3
+commit
+save
+exit
+show interfaces
+```
+
+log01
+Since the DMZ is an awful place for a log server, we're gonna move it behind FW-MGMT to provide better protection.
+* change network adapter 1 to MGMT
+* use the nmtui
+* * edit a connection
+* * ens192
+IP: 172.16.200.10/28
+Gateway:  172.16.200.2
+DNS: 172.16.200.2
+*ok
+*quit
+*use the reboot command
+
+fw-mgmt NAT and DNS configuration
+* Create NAT source rules and DNS forwarding for the MGMT Network.
+```
+configure
+set nat source rule 10 description "NAT MGMT to LAN"
+set nat source rule 10 outbound-interface eth0
+set nat source rule 10 source address 172.16.200.0/28
+set nat source rule 10 translation address masquerade
+commit
+save
+```
+Set your system gateway and name server to 172.16.150.2.
+```
+configure
+set service dns forwarding listen-address 172.16.200.2
+set service dns forwarding allow-from 172.16.200.0/28
+commit
+save
+```
+
+Deliverable 3.  On log01, provide a screenshot similar to the one below showing:
+go to log01
+```
+ping -c 1 172.16.200.2
+ping -c 1 google.com
+tracepath -m4 champlain.edu
 ```
