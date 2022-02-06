@@ -115,8 +115,9 @@ exit
 show interfaces
 ```
 
-log01
+## log01
 Since the DMZ is an awful place for a log server, we're gonna move it behind FW-MGMT to provide better protection.
+* go to log01
 * change network adapter 1 to MGMT
 * use the nmtui
 * * edit a connection
@@ -128,8 +129,9 @@ DNS: 172.16.200.2
 *quit
 *use the reboot command
 
-fw-mgmt NAT and DNS configuration
+## fw-mgmt NAT and DNS configuration
 * Create NAT source rules and DNS forwarding for the MGMT Network.
+* go to fw-mgmt
 ```
 configure
 set nat source rule 10 description "NAT MGMT to LAN"
@@ -149,7 +151,7 @@ save
 ```
 
 Deliverable 3.  On log01, provide a screenshot similar to the one below showing:
-go to log01
+* go to log01
 ```
 ping -c 1 172.16.200.2
 ping -c 1 google.com
