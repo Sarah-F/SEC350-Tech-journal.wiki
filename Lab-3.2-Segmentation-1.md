@@ -189,4 +189,24 @@ ping -c3 172.16.200.10
 ```
 SHIT GOT FUCKED UP, WAITING FOR ADVICE, MOVING ON IN THE MEANTIME
 
-The problem is a DNS or LAN issues
+## logging
+* On Web01
+```
+sudo nano /etc/rsyslog.d/sec350.conf
+#Change both IP addresses to 172.16.200.10, leave the :1514
+^x
+y
+sudo systemctl restart rsyslog
+cat /etc/rsyslog.d/sec350.conf
+```
+* on fw01
+```
+configure
+set system syslog host 172.16.200.10 facility authpriv level info
+commit
+save
+```
+Deliverable 5:  Provide a screenshot that shows your test from web01 AND the log displayed on graylog's new IP address 
+```
+
+```
