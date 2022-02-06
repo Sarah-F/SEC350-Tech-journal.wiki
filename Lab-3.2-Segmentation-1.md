@@ -141,6 +141,7 @@ set nat source rule 10 translation address masquerade
 commit
 save
 ```
+DNS forwarding: 
 Set your system gateway and name server to 172.16.150.2.
 ```
 configure
