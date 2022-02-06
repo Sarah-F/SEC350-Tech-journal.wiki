@@ -144,13 +144,13 @@ commit
 save
 ```
 DNS forwarding: 
-Set your system gateway and name server to 172.16.150.2.
 ```
 configure
 set service dns forwarding listen-address 172.16.200.2
 set service dns forwarding allow-from 172.16.200.0/28
 commit
 save
+#tried changing this to 150, but it didn't work
 ```
 
 Deliverable 3.  On log01, provide a screenshot similar to the one below showing:
@@ -159,4 +159,22 @@ Deliverable 3.  On log01, provide a screenshot similar to the one below showing:
 ping -c 1 172.16.200.2
 ping -c 1 google.com
 tracepath -m4 champlain.edu
+# i used traceroute bcuz tracepath wasn't working
 ```
+
+SHIT GOT FUCKED UP, WAITING FOR ADVICE, MOVING ON IN THE MEANTIME
+
+
+## fw01 static route:
+* Since the route from log01, which is now behind the mgmt firewall, is unknown, anything not on the mgmt network doesn't have a direct connectioon to mgmt. To allow devices to communicate with mgmt, set a static route.
+* Allow packets through the LAN interface 
+* on fw-mgmt
+```
+configure
+set protocols static route 172.16.200.0/28 next-hop 172.16.150.3
+commit
+save
+```
+
+
+
