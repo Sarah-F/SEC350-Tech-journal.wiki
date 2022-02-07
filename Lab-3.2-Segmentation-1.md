@@ -212,6 +212,16 @@ commit
 save
 sudo systemctl restart rsyslog
 ```
+on log01
+```
+sudo nano /etc/graylog/server/server.conf
+#go to the line that says http_bind_address=127.0.0.1:9000, under that type
+http_bind_address=172.16.200.10:9000
+^x
+y
+sudo systemctl restart rsyslog
+```
+
 
 On log01, fw01, fw-mgmt, and web01
 ```
