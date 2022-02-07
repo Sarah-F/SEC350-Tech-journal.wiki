@@ -107,8 +107,8 @@ show interfaces
 Set default gateway and DNS server
 ```
 configure
-set protocols static route 0.0.0.0/0 next-hop 172.16.150.3
-set system name-server 172.16.150.3
+set protocols static route 0.0.0.0/0 next-hop 172.16.150.2
+set system name-server 172.16.150.2
 commit
 save
 exit
@@ -160,10 +160,7 @@ ping -c 1 172.16.200.2
 ping -c 1 google.com
 #failed
 tracepath -m4 champlain.edu
-# i used traceroute bcuz tracepath wasn't working
 ```
-
-SHIT GOT FUCKED UP, WAITING FOR ADVICE, MOVING ON IN THE MEANTIME
 
 ## web01 to log01 fails
 * A ping from web01 to your new wks01 IP Address fails. This is because the route is unknown. The answer lies in the fact that web01’s default gateway is not directly connected to the MGMT network, and has no idea how to route packets to it.  You can confirm this with a traceroute to 172.16.200.10. Packets just head right out of the network when they should turn right at 172.16.150.2, and go to the LAN interface of the fw-mgmt router. Time for another static route, but on the firewall this time.  
@@ -185,9 +182,8 @@ save
 Deliverable 4.  A screenshot similar to the one below that shows a ping from web01 to log01.
 * Go to web01
 ```
-ping -c3 172.16.200.10
+ping -c1 172.16.200.10
 ```
-SHIT GOT FUCKED UP, WAITING FOR ADVICE, MOVING ON IN THE MEANTIME
 
 ## logging
 * On Web01
@@ -205,8 +201,54 @@ configure
 set system syslog host 172.16.200.10 facility authpriv level info
 commit
 save
-```
-Deliverable 5:  Provide a screenshot that shows your test from web01 AND the log displayed on graylog's new IP address 
+sudo systemctl restart rsyslog
 ```
 
+* on fw-mgmt
 ```
+configure
+set system syslog host 172.16.200.10 facility authpriv level info
+commit
+save
+sudo systemctl restart rsyslog
+```
+
+On log01, fw01, fw-mgmt, and web01
+```
+sudo systemctl restart rsyslog
+```
+
+Deliverable 5:  Provide a screenshot that shows your test from web01 AND the log displayed on graylog's new IP address 
+* on web01
+```
+logger -t logtoMGMT This is a test message to log01 on MGMT
+```
+* Open wks01
+* type 172.16.200.10:9000 into chrome
+
+## mgmt01 - Server 2019
+on mgmt01
+* change network adapter 1 to mgmt 
+* in search bar type in #sconfig
+* select 2) Computer Name (aka HostName): mgmt01-sarah
+* computer will restart, just redo the sconfig command
+* select 3) Add local administrator: sarah
+* select 8) Network Settings:
+* * click 1
+* * * select 1) Network Adapter Address (aka IP address):, Select static: 
+* * * * IP Address=172.16.200.11
+* * * * Subnet Mask=255.255.255.240
+* * * * Default Gateway=172.16.200.2
+* * * select 2) Set DNS Servers: DNS=172.16.200.2, skip alternate
+
+Deliverable 6.  Using powershell on mgmt01, demonstrate the following and submit a screenshot similar to the one below:
+* On mgmt01, log into sarah user
+* Open powershell
+```
+hostname
+whoami
+ping -n 1 google.com
+nslookup champlain.edu
+curl 172.16.50.3
+```
+
