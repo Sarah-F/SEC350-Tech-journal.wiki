@@ -66,7 +66,7 @@ save
 * Attempt to connect to web01 via rw01, it should fail
 ```
 #sudo was not installed, I installed with the command: sudo apt install curl
-curl https://172.16.50.3
+curl http://172.16.50.3
 ^c
 ```
 * go to fw01
@@ -111,6 +111,32 @@ show firewall name DMZ-to-WAN
 Deliverable 3:  Take a screenshot similar to the one below that shows a failed wget followed by a successful one.  Make sure you've added a simple index.html banner as shown in #1.
 * go to rw01
 ```
-curl https://172.16.50.3
+curl http://172.16.50.3
 ```
 * take a screenshot of both the old curl and the new curl
+
+## DMZ and LAN Traffic
+* We are going to continue our firewalling by creating default firewalls for LAN and DMZ and link them to zone policies
+* go to fw01
+```
+configure
+set firewall name DMZ-to-LAN default-action drop
+set firewall name DMZ-to-LAN enable-default-log
+set firewall name LAN-to-DMZ default-action drop
+set firewall name LAN-to-DMZ enable-default-log
+commit
+save
+```
+* Right now we have firewalls whose only rules are to drop everything.  We are now going to use debugging techniques shown earlier to find out why our syslog traffic doesn’t work between DMZ and LAN (actually MGMT, but fw01 does not know about the MGMT network, just the LAN).
+
+* Try to send a syslog message to log01 from web01 while you are tailing /var/log/messages for kernel messages with the word LAN. (Protip, if you enabled ssh on fw01, you can still ssh in)  Remember, we changed our destination port for user messages to 1514 UDP.
+* on web01
+```
+pwd
+logger -t testfw1 message to log01
+logger -t testfw1 message to log01
+```
+* on fw01
+```
+tail -f /var/log/messages | grep LAN
+```
