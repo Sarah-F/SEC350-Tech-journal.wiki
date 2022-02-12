@@ -6,7 +6,9 @@
 * web01 can ping wks01 (you will likely need to create a windows firewall rule to allow in ICMP)
 * web01 can ping log01
 * log01 can ping wks01 and web01
-* * To create the windows firewall rule to allow in ICMP
+
+
+To create the windows firewall rule to allow in ICMP
 * on wks01, open powershell as admin
 ```
 netsh advfirewall firewall add rule name="ICMP Allow incoming V4 echo request" protocol="icmpv4:8,any" dir=in action=allow
