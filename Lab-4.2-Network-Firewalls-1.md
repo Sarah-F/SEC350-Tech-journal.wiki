@@ -124,6 +124,8 @@ set firewall name DMZ-to-LAN default-action drop
 set firewall name DMZ-to-LAN enable-default-log
 set firewall name LAN-to-DMZ default-action drop
 set firewall name LAN-to-DMZ enable-default-log
+set zone-policy zone LAN from DMZ firewall name DMZ-to-LAN
+set zone-policy zone DMZ from LAN firewall name LAN-to-DMZ
 commit
 save
 ```
@@ -140,3 +142,30 @@ logger -t testfw1 message to log01
 ```
 tail -f /var/log/messages | grep LAN
 ```
+* Deliverable 4:  Provide a screenshot similar to the one above of /var/log/messages on fw01 that shows a drop message like the one below, make sure you select the message that indicated PROTO=UDP and DPT=1514.
+* * Provide of screenshot of web01 and fw01s logger and tail
+
+* Knowing what you know now, add a firewall rule 10 to the DMZ-TO-LAN firewall that allows UDP 1514 to go between DMZ to LAN.
+* on fw01
+```
+configure
+set firewall name DMZ-to-LAN rule 10 action accept
+set firewall name DMZ-to-LAN rule 10 destination address 172.16.200.10
+set firewall name DMZ-to-LAN rule 10 destination port 1514
+set firewall name DMZ-to-LAN rule 10 protocol udp
+commit
+save
+```
+* Try your web01 logger test again.
+* on web01
+```
+logger -t testfw1 message to log01
+```
+* on fw01
+```
+tail -f /var/log/messages | grep LAN
+```
+
+* Deliverable 5:  Take a screenshot of your successful log message displayed in graylog
+* on rw01
+* * type 172.16.200.10:9000 into chrome bar
