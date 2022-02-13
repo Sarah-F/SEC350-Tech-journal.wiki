@@ -294,3 +294,10 @@ logger -t testfw1-mgmt message to log01
 * on mgmt01
 * go to server manager, select local server, select IE Enhanced Security Configuration, disable for admin and users.
 * go to chrome and type 172.16.200.10:9000 in search bar
+
+* Deliverable 12.  Screenshot showing browsing session from mgmt01 to web01 and ping of google.com from mgmt01.
+* Go to mgmt01, open powershell
+```
+hostname
+Test-Connection google.com
+```
