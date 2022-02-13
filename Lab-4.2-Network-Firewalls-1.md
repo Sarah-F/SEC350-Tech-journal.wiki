@@ -167,5 +167,130 @@ tail -f /var/log/messages | grep LAN
 ```
 
 * Deliverable 5:  Take a screenshot of your successful log message displayed in graylog
-* on rw01
-* * type 172.16.200.10:9000 into chrome bar
+* on wks1
+* * type 172.16.200.10:9000 into chrome bar, take a screenhot of the messages section showing your logger message
+
+* 💡Consider that you did not need to allow the communication back from LAN-TO-DMZ.  Remember, UDP does not require a bidirectional connection. TCP, on the other hand, is a stateful connection-oriented protocol. It’s all in that infamous handshake!
+
+## LAN to DMZ
+* As communication between LAN and DMZ is currently broken, we need to create a firewall, assign to the appropriate zone policy and adjust it to only allow the traffic we want to go through.  We want wks01 to be able to browse to web01.
+* With that in mind, create a firewall rule on LAN-TO-DMZ that allows 80/tcp from LAN to web01.
+* Then create a firewall rule on DMZ-TO-LAN that allows established connections back through the firewall.
+* on fw01
+```
+configure
+set firewall name LAN-to-DMZ rule 10 action accept
+set firewall name LAN-to-DMZ rule 10 destination address 172.16.50.3
+set firewall name LAN-to-DMZ rule 10 destination port 80
+set firewall name LAN-to-DMZ rule 10 protocol tcp
+set firewall name LAN-to-DMZ rule 10 description "Allow LAN access to Web01 HTTP"
+commit
+save
+set firewall name DMZ-to-LAN rule 1 action accept
+set firewall name DMZ-to-LAN rule 1 state established enable
+commit
+save
+```
+* Deliverable 6:  Screenshot showing web session between wks01 and web01.
+* on wks1
+* * type 172.16.50.3 into chrome bar, take a screenhot of the text saying web01-sarah
+
+## LAN-TO-WAN
+* We need to allow clients to initiate any connections to the WAN.
+* Create a default LAN to WAN firewall and associate it with the appropriate zone policy.  This firewall will have only one rule allowing LAN clients to initiate WAN connections.
+* Make a firewall rule for LAN-to-WAN
+* go to fw01
+```
+configure
+set firewall name LAN-to-WAN default-action drop
+set firewall name LAN-to-WAN enable-default-log
+set firewall name LAN-to-WAN rule 1 action accept
+commit
+save
+show firewall name LAN-to-WAN
+```
+
+## WAN-TO-LAN
+* Create the WAN-TO-LAN firewall, link it to the appropriate zones and allow established connections back from WAN to LAN
+* on fw01
+```
+configure
+set firewall name WAN-to-LAN default-action drop
+set firewall name WAN-to-LAN enable-default-log
+set firewall name WAN-to-LAN rule 1 action accept
+set firewall name WAN-to-LAN rule 1 state established enable
+set zone-policy zone WAN from LAN firewall name LAN-to-WAN
+set zone-policy zone LAN from WAN firewall name WAN-to-LAN
+commit
+save
+```
+
+* Deliverable 7:  Submit a screenshot showing a LAN-TO-WAN browsing session between wks01 and champlain.edu
+* go to wks01, open chrome, lookup champlain.edu. take a screenshot
+
+## Configuring fw-mgmt
+* Now that you have the basics of zone and firewall configuration under your belt, you are going to use the techniques shown above in configuration of fw-mgmt.
+* wks01 should be able to ping log01 and browse to graylog on log01 before you start this configuration.
+* To see if shit is working before you do stuff, on wks1, open powershell
+```
+Test-Connection 172.16.200.10
+```
+
+## Create LAN and MGMT zones on fw-mgmt
+* Create both zones and assign the correct interfaces.
+* Create a LAN-TO-MGMT firewall that:
+* * Allows 1514/udp to from LAN to log01
+* * Allows ICMP to log01 from LAN (here’s a hint: because we haven’t created ICMP rules before)
+* on fw-mgmt
+```
+configure
+set zone-policy zone LAN interface eth0
+set zone-policy zone MGMT interface eth1
+set firewall name LAN-to-MGMT default-action drop
+set firewall name LAN-to-MGMT enable-default-log
+set firewall name MGMT-to-LAN default-action drop
+set firewall name MGMT-to-LAN enable-default-log
+set firewall name MGMT-to-LAN rule 1 action accept
+set zone-policy zone MGMT from LAN firewall name LAN-to-MGMT
+set zone-policy zone LAN from MGMT firewall name MGMT-to-LAN
+set firewall name LAN-to-MGMT rule 10 action accept
+set firewall name LAN-to-MGMT rule 10 destination address 172.16.200.10
+set firewall name LAN-to-MGMT rule 10 destination port 1514
+set firewall name LAN-to-MGMT rule 10 protocol udp
+set firewall name LAN-to-MGMT rule 15 action accept
+set firewall name LAN-to-MGMT rule 15 destination address 172.16.200.10
+set firewall name LAN-to-MGMT rule 15 protocol icmp
+set firewall name LAN-to-MGMT rule 1 action accept
+set firewall name LAN-to-MGMT rule 1 state established enable
+commit
+save
+```
+* This allows established traffic back through the firewall, Created a MGMT-TO-LAN firewall that:
+Allows MGMT to initiate any connection (very much like the LAN-TO-WAN firewall)
+
+* Deliverable 8.  Provide the output of:
+on fw-mgmt
+```
+show zone
+```
+
+* Deliverable 9.  Provide the output of: 
+on fw-mgmt
+```
+show firewall name LAN-TO-MGMT
+```
+
+* Deliverable 10.  Provide the output of:
+on fw-mgmt
+```
+show firewall name MGMT-TO-LAN
+```
+
+* Deliverable 11.  Re-run your logger test on web01 with a tag that indicates that this is a test of fw-mgmt.  Take a screenshot of the resulting log within graylog.
+* on web01
+```
+logger -t testfw1-mgmt message to log01
+```
+* on mgmt01
+* go to server manager, select local server, select IE Enhanced Security Configuration, disable for admin and users.
+* go to chrome and type 172.16.200.10:9000 in search bar
