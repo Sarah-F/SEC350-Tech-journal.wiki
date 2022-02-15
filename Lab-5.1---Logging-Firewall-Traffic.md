@@ -120,7 +120,7 @@ set firewall name MGMT-to-DMZ rule 10 destination port 22
 set firewall name MGMT-to-DMZ rule 10 protocol tcp
 commit
 save
-show firewall name LAN-to-DMZ rule 10
+show firewall name MGMT-to-DMZ rule 10
 #allow traffic
 set firewall name DMZ-to-MGMT rule 1 action accept
 set firewall name DMZ-to-MGMT rule 1 state established enable
@@ -138,12 +138,24 @@ set firewall name LAN-to-DMZ rule 20 protocol tcp
 commit
 save
 ```
-
+* troubleshooting (can ignore for scripts)
+```
 on fw-mgmt
 tail -f /var/log/messages | grep LAN
 on fw01
 tail -f /var/log/messages | grep DPT=22
 tail -f /var/log/messages | grep DPT=22
+```
+
+on fw-mgmt
+```
+configure
+show nat
+#if stuff is there, delete it
+delete nat source rule 10
+commit
+save
+```
 
 went to wks1 and closed chrome
 
@@ -152,4 +164,19 @@ went to wks1 and closed chrome
 * open powershell
 ```
 ssh sarah@172.16.50.3
+```
+
+## Allowing Network Time Protocol
+* 💡As we immerse ourselves into network denied traffic we will quickly realized that web01 really wants to know what time it is.  We have very restrictive firewall rules from WAN-TO-DMZ but they need to be relaxed for some classes of traffic such as NTP.
+
+* Deliverable 7.  Hunt down and provide a screenshot for the denied traffic we are talking about.  The screenshot below shows a method for searching the udp input stream for a dropped NTP request.
+* go to mgmt, open chrome, type 172.16.200.10:9000, it should show the graylog page, take a screenshot of the messages
+
+* Create a DMZ-TO-WAN rule that allows web01 to connect to 123/udp, ensure that established connections are allowed back in again via the WAN-TO-DMZ rule.
+
+* Deliverable 8.  Within your SSH session from mgmt01->web01, determine the state of connectivity with NTP peers.  Provide a screenshot similar to the one below.  If you have zeros under stratum, poll, reach, lastRX it means you are not synchronized.  Try restarting the chronyd service.
+* On mgmt01, in powershell, in the ssh from mgmt01->web01
+```
+sudo chronyc.sources
+
 ```
