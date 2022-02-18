@@ -177,6 +177,8 @@ ssh sarah@172.16.50.3
 * Deliverable 8.  Within your SSH session from mgmt01->web01, determine the state of connectivity with NTP peers.  Provide a screenshot similar to the one below.  If you have zeros under stratum, poll, reach, lastRX it means you are not synchronized.  Try restarting the chronyd service.
 * On mgmt01, in powershell, in the ssh from mgmt01->web01
 ```
+sudo systemctl restart chronyd
 sudo chronyc.sources
 
 ```
+link about chrony info: https://www.tecmint.com/install-chrony-in-centos-ubuntu-linux/
