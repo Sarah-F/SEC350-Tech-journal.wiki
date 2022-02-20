@@ -173,6 +173,35 @@ ssh sarah@172.16.50.3
 * go to mgmt, open chrome, type 172.16.200.10:9000, it should show the graylog page, take a screenshot of the messages
 
 * Create a DMZ-TO-WAN rule that allows web01 to connect to 123/udp, ensure that established connections are allowed back in again via the WAN-TO-DMZ rule.
+on fw-mgmt
+```
+configure
+set firewall name DMZ-to-WAN rule 10 description "allow web01 to update network time"
+set firewall name DMZ-to-WAN rule 10 action accept
+set firewall name DMZ-to-WAN rule 10 destination address 172.16.50.3
+set firewall name DMZ-to-WAN rule 10 source port 123
+set firewall name DMZ-to-WAN rule 10 protocol udp
+set firewall name WAN-to-DMZ rule 1 action accept
+set firewall name WAN-to-DMZ rule 1 state established enable
+commit
+save
+```
+
+on fw-01
+```
+configure
+```
+configure
+set firewall name DMZ-to-WAN rule 10 description "allow web01 to update network time"
+set firewall name DMZ-to-WAN rule 10 action accept
+set firewall name DMZ-to-WAN rule 10 source address 172.16.50.3
+set firewall name DMZ-to-WAN rule 10 destination port 123
+set firewall name DMZ-to-WAN rule 10 protocol udp
+set firewall name WAN-to-DMZ rule 20 action accept
+set firewall name WAN-to-DMZ rule 20 state established enable
+commit
+save
+```
 
 * Deliverable 8.  Within your SSH session from mgmt01->web01, determine the state of connectivity with NTP peers.  Provide a screenshot similar to the one below.  If you have zeros under stratum, poll, reach, lastRX it means you are not synchronized.  Try restarting the chronyd service.
 * On mgmt01, in powershell, in the ssh from mgmt01->web01
