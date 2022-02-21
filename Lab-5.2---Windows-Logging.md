@@ -167,6 +167,15 @@ on log01
 sudo firewall-cmd --zone=public --add-port=5044/tcp --permanent
 sudo firewall-cmd --reload
 ```
+* Sidecar wizard
+* * go to file explore
+* **  go to this pc
+* * * local disk
+* * * sec350
+* * * sidecar
+* * * * Change URL to the wizard http://log01-sarah.sarah.local:9000/api
+* * * * paste api token into section
+* * * * Install
 
 Deliverable 3.  Provide a screenshot showing that mgmt01 has a running sidecar on it (it is not yet forwarding events)
 * Click the three lines in the top right hand corner, click system, click sidecars, click x
@@ -178,11 +187,14 @@ Deliverable 3.  Provide a screenshot showing that mgmt01 has a running sidecar o
 * * click the purple create button
 * go to the Collector Administration page
 
-* go to file explore
-go to this pc
-local dish
-sec350
-sidecar,
-* Change URL to the wizard http://log01-sarah.sarah.local:9000/api
-paste api token into section
-Install
+
+(Devin said to do this)On fw-mgmt, delete all firewalls with the either DMZ and WAN, we only need LAN and MGMT firewalls
+```
+delete firewall name DMZ-to-MGMT
+delete firewall name DMZ-to-WAN
+cdelete firewall name LAN-to-DMZ
+delete firewall name MGMT-to-DMZ
+delete firewall name WAN-to-DMZ
+delete firewall name DMZ-to-LAN
+delete firewall name MGMT-to-LAN rule 10
+```
