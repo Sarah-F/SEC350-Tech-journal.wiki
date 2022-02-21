@@ -90,3 +90,33 @@ save
 * * wks01: Name: wks01-sarah, IP Addr: 172.16.150.50
 * * log01: Name: log01-sarah, IP Addr: 172.16.200.10
 ```
+* To join wks01 to your new domain
+* On wks01
+```
+Set-DnsClientServerAddress -InterfaceIndex 1 -ServerAddress ("172.16.200.11")
+```
+
+* On log01, change the DNS server from the gateway to your mgmt01 IP address
+```
+* nmtui
+* edit a connection
+* ens192
+* change the DNS server 172.16.200.11
+```
+
+* Deliverable 1.  From wks01, provide a screenshot similar to the one below that shows
+* * hostname
+* * your domain user name
+* * forward lookup for fw01
+* * champlain resolved by mgmt01
+* * reverse lookup of log01
+* * reverse lookup of fw-mgmt
+* on wks01
+```
+hostname
+whoami
+nslookup fw01
+nslookup champlain.edu
+nslookup 172.16.200.10
+nslookup 172.16.150.3
+```
