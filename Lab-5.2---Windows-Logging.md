@@ -158,7 +158,7 @@ cd 'C:\Program Files\Graylog\sidecar\'
 ###Sidecar configuration
 * Go to file explore
 * Type C:\Program Files\Graylog\sidecar\sidecar.yml into the search bar and open with notepad
-* change server_url, add -sarah.sarah.local after the. log01
+* change server_url to "http://log01-sarah.sarah.local:9000/api
 * paste the api token you created (the big string of numbers and letters) in between the quotes after server_api_token
 * file, save
 
@@ -185,8 +185,7 @@ Deliverable 3.  Provide a screenshot showing that mgmt01 has a running sidecar o
 * * Click collector drop down menu, select winlogbeat on windows, click ok
 * * under output.logslash, change the hosts log01-sarah.sarah.local
 * * click the purple create button
-* go to the Collector Administration page
-
+* go to the Collector overview page, take a screenshoot
 
 (Devin said to do this)On fw-mgmt, delete all firewalls with the either DMZ and WAN, we only need LAN and MGMT firewalls
 ```
@@ -198,3 +197,15 @@ delete firewall name WAN-to-DMZ
 delete firewall name DMZ-to-LAN
 delete firewall name MGMT-to-LAN rule 10
 ```
+
+## Collector Configurations
+* Before we can ship our first event log, we need to push create a configuration for winlogbeat, associate it with our sidecar and commit our configuration changes to our remote agent.  This feature is compelling in that we aren't configuring individual sidecar configuration at the client level.
+* (we already did this when setting up our NicksSpecialSauce sidecar)
+* Adjust the Collector such that it is configuring winlogbeat on the mgmt01 sidecar.
+* * Go to the Collectors Administration pack,
+* * click on the check box next to winlogbeat
+* * select the configure drop down and configure NicksSpecialSauce,  confirm
+* Show the messages that are flowing through this collector. (note, you can also view the messages from the beat input previously created)
+
+* Deliverable 4.  Provide a screenshot showing some of the security events.  Later we will eliminate the collection of non security relevant logs.
+* Go back to the main page of graylog (log01-sarah.sarah.local:9000), and take a screenshot of the messages
