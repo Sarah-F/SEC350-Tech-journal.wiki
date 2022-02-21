@@ -119,4 +119,25 @@ nslookup 172.16.150.3
 ```
 
 * Deliverable 2.  Provide a screenshot of navigating to graylog by hostname from mgmt01.  You should install a modern browser like chrome or edge on mgmt01 (note, chrome remote desktop works well on windows)
-* Go to mgmt01, open chrome, type the IP 172.16.200.10:9000 (the IP address to log01) into the search bar
+* Go to mgmt01, open chrome, type log01-sarah.sarah.local:9000 into the search bar
+* In the search bar type syslog tcp
+
+## Windows Event Logs->GrayLog
+### Beats Input
+* Some of you are familiar with filebeat and winlogbeat from internships or other classes.  We will use this same software here to forward windows security events generated on mgmt01 to Graylog.  Observe and duplicate the new input feed below.  Don't forget to allow 5044/tcp through log01's host based firewall
+* Go to mgmt01, open chrome, type log01-sarah.sarah.local:9000 into the search bar
+* In graylog, click the three lines in the right hand corner, click system, click inputs, click x???, wasn't working so i just typed log01-sarah.sarah.local:9000 in chrome
+* Click inputs, select beats, launch new inputs
+* * title:winlogbeat
+
+### Sidecar
+* Sidecar is a windows agent that will run on mgmt.  It communicates with graylog over the winlogbeat input you just created.  It authenticates with an API token that you will need to generate.
+* Go to mgmt01, open chrome, type log01-sarah.sarah.local:9000/system/sidecars into the search bar
+* Create a token and save it to notepad
+* Open powershell as administrator
+```
+mkdir C:\SEC350
+cd C:\SEC350
+wget https://github.com/Graylog2/collector-sidecar/releases/download/1.1.0/graylog_sidecar_installer_1.1.0-1.exe -o sidecar.exe
+./sidecar.exe /S -SERVERURL=http://log01:9000/api -APITOKEN=yourapitoken
+```
