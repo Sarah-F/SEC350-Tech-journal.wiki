@@ -70,30 +70,27 @@ save
 * Go to mgmt01,  go to server manager, go to the DNS section, right click on MGMT01-SARAH, select DNS manager, right click reverse lookup zone, select new zone
 * * * New Zone Wizard
 * * Network ID = LAN=172.16.150, MGMT-172.16.200, DMZ=172.16.50
-* TO add PTR records, click the little down arrow on Reverse Lookup Zones
-* * right click on the LAN(172.16.150) tab and create new pointer record
-* * * wks01 (LAN): Host Address: 172.16.150.50, Hostname:wks01-sarah
-* * * fw01 (LAN): Host Address: 172.16.150.2, Hostname:fw01-sarah
-* * right click on the MGMT(172.16.200) tab and create new pointer record
-* * * fw-mgmt (MGMT): Host Address: 172.16.200.2, Hostname:fw-mgmt-sarah
-* * * mgmt01 (MGMT) - PTR record already there
-* * * log01 (MGMT): Host Address: 172.16.200.10, Hostname:log01-sarah
-* * right click on the DMZ(172.16.50) tab and create new pointer record
-* * * web01 (DMZ): Host Address: 172.16.50.3, Hostname:web01-sarah
-
-
-* TO add A records, select sarah.local on Forward Lookup Zones,  right. click, select new A record
+* TO add A records, select sarah.local on Forward Lookup Zones,  right. click, select new A record, select add accompanying PTR record
 * * web01: Name: web01-sarah, IP Addr: 172.16.50.3
 * * fw01: Name: fw01-sarah, IP Addr: 172.16.150.2
+* * fw01: Name: fw01-sarah, IP Addr: 172.16.50.2
 * * fw-mgmt: Name: fw-mgmt-sarah, IP Addr: 172.16.200.2
+* * fw-mgmt: Name: fw-mgmt-sarah, IP Addr: 172.16.150.3
 * * mgmt01 (A record should already be there)
 * * wks01: Name: wks01-sarah, IP Addr: 172.16.150.50
 * * log01: Name: log01-sarah, IP Addr: 172.16.200.10
 ```
+
 * To join wks01 to your new domain
 * On wks01
 ```
-Set-DnsClientServerAddress -InterfaceIndex 1 -ServerAddress ("172.16.200.11")
+* Click on the magnifying glass
+* type in etheret settings
+* change adapter options
+* click on ethernet0
+* select properties
+* double click Internet Protocol Version 4. (IPv4)
+* Change the prefered DNS server to 172.16.200.11
 ```
 
 * On log01, change the DNS server from the gateway to your mgmt01 IP address
@@ -115,8 +112,11 @@ Set-DnsClientServerAddress -InterfaceIndex 1 -ServerAddress ("172.16.200.11")
 ```
 hostname
 whoami
-nslookup fw01
+nslookup fw01-sarah.sarah.local
 nslookup champlain.edu
 nslookup 172.16.200.10
 nslookup 172.16.150.3
 ```
+
+* Deliverable 2.  Provide a screenshot of navigating to graylog by hostname from mgmt01.  You should install a modern browser like chrome or edge on mgmt01 (note, chrome remote desktop works well on windows)
+* Go to mgmt01, open chrome, type the IP 172.16.200.10:9000 (the IP address to log01) into the search bar
