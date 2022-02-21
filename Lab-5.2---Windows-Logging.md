@@ -1,0 +1,92 @@
+# Lab 5.2 - Windows Logging
+
+* 💡Windows Logging is complex, if you look in any event log, you will notice right away that the verbosity of a Windows Application, Security or System Event is far greater than that of the humble syslog message.  Ingesting these logs into systems such as splunk or graylog is also an adventure in systems administration.  A suitable input needs to be configured in GrayLog and a log monitoring agent needs to be installed on GrayLog.
+
+## Windows Time
+* 🕐 Time is often an issue when a system uses Kerberos for authentication.  Time skew can prevent login and results in hard to debug errors.  For this reason, before you install ADDS/DNS, always, always make sure your server has an accurate source of time.  The server itself becomes the source of time domain joined systems.  The following illustrates the administrative commands necessary to make this happen.  For you motivated individuals, you can find the powershell equivalent.
+
+* On mgmt01, open powershell, run as administrator
+```
+w32tm /config /syncfromflags:manual /manualpeerlist:pool.ntp.org
+net stop w32time
+net start w32time
+w32tm /resync
+w32tm /query /source
+```
+
+## yourname.local
+* 💡By this time in your Champlain career, you should be doing all of this domain work through powershell pasted from your remarkably complete tech journals.  If you don't have this yet, I would suggest you use this time to determine the commands required.
+* Install Active Directory Domain Services and DNS services on mgmt01
+* * Domain:  yourname.local
+* * hostname: can remain as mgmt01
+```
+#on mgmt01, open server manager, select add roles and features
+#Before you begin: next
+#installation type: role based
+#server selection: mgmt01
+#server roles: Active Directory Domain Sevices, DNS
+#features: none
+#confirmation: restart if required
+
+#after install finishes, click the flag, and click promote this server to a domain controller
+#Active Directory Domain Services Configuration Wizard will pop up
+#Deployment Configuration: 
+##Select Add a new forest
+##Domain: sarah.local
+#Domain Controller Options: Password=Password123
+#go with the preset settings and finish the install
+#after mgmt01 reloads open powershell and type in
+whoami
+hostname
+```
+
+## LAN-TO-MGMT
+* 💡In order to be a domain member system, an exceptional number of ports are needed to include a large number of port ranges that vary from connection to connection.  We will need to rely on our mgmt01's host based firewall for a good deal of enforcement where our stateful filtering falls short.
+* Create a LAN-TO-MGMT firewall rule that allows 172.16.150.50 - 172.16.150.100 on LAN to initiate any connection with MGMT01 
+* Ensure your MGMT-TO-LAN firewall allows established traffic back.
+* join wks01 to your new domain (remember, it's always DNS)
+go to fw-mgmt
+```
+set firewall name LAN-to-MGMT rule 20 action accept
+set firewall name LAN-to-MGMT rule 20 destination address 172.16.200.11
+set firewall name LAN-to-MGMT rule 20 source address 172.16.150.50-172.16.150.100 
+configure
+set firewall name MGMT-to-LAN rule 10 action accept
+set firewall name MGMT-to-LAN rule 10 state established enable
+commit
+save
+```
+
+## Configure DNS on mgmt01
+* Create Reverse Zones for LAN, MGMT and DMZ
+* Create A and PTR records for
+* * web01 (DMZ)
+* * fw01(lan interface)
+* * fw-mgmt(mgmt interface)
+* * mgmt01 (A record should already be there)
+* * wks01(A record should already be created)
+* * log01 (mgmt)
+```
+* Go to mgmt01,  go to server manager, go to the DNS section, right click on MGMT01-SARAH, select DNS manager, right click reverse lookup zone, select new zone
+* * * New Zone Wizard
+* * Network ID = LAN=172.16.150, MGMT-172.16.200, DMZ=172.16.50
+* TO add PTR records, click the little down arrow on Reverse Lookup Zones
+* * right click on the LAN(172.16.150) tab and create new pointer record
+* * * wks01 (LAN): Host Address: 172.16.150.50, Hostname:wks01-sarah
+* * * fw01 (LAN): Host Address: 172.16.150.2, Hostname:fw01-sarah
+* * right click on the MGMT(172.16.200) tab and create new pointer record
+* * * fw-mgmt (MGMT): Host Address: 172.16.200.2, Hostname:fw-mgmt-sarah
+* * * mgmt01 (MGMT) - PTR record already there
+* * * log01 (MGMT): Host Address: 172.16.200.10, Hostname:log01-sarah
+* * right click on the DMZ(172.16.50) tab and create new pointer record
+* * * web01 (DMZ): Host Address: 172.16.50.3, Hostname:web01-sarah
+
+
+* TO add A records, select sarah.local on Forward Lookup Zones,  right. click, select new A record
+* * web01: Name: web01-sarah.sarah.local, IP Addr: 172.16.50.3
+* * fw01: Name: fw01-sarah.sarah.local, IP Addr: 172.16.150.2
+* * fw-mgmt: Name: fw-mgmt-sarah.sarah.local, IP Addr: 172.16.200.2
+* * mgmt01 (A record should already be there)
+* * wks01(A record should already be created)
+* * log01 (mgmt)
+```
