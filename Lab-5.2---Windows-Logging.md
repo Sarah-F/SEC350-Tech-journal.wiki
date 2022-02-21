@@ -126,7 +126,7 @@ nslookup 172.16.150.3
 ### Beats Input
 * Some of you are familiar with filebeat and winlogbeat from internships or other classes.  We will use this same software here to forward windows security events generated on mgmt01 to Graylog.  Observe and duplicate the new input feed below.  Don't forget to allow 5044/tcp through log01's host based firewall
 * Go to mgmt01, open chrome, type log01-sarah.sarah.local:9000 into the search bar
-* In graylog, click the three lines in the right hand corner, click system, click inputs, click x???, wasn't working so i just typed log01-sarah.sarah.local:9000 in chrome
+* In graylog, click the three lines in the right hand corner, click system, click inputs, click x, or type log01-sarah.sarah.local:9000 in chrome
 * Click inputs, select beats, launch new inputs
 * * title:winlogbeat
 
@@ -139,5 +139,50 @@ nslookup 172.16.150.3
 mkdir C:\SEC350
 cd C:\SEC350
 wget https://github.com/Graylog2/collector-sidecar/releases/download/1.1.0/graylog_sidecar_installer_1.1.0-1.exe -o sidecar.exe
-./sidecar.exe /S -SERVERURL=http://log01:9000/api -APITOKEN=yourapitoken
+./sidecar.exe /S -SERVERURL=http://log01-sarah.sarah.local:9000/api -APITOKEN=yourapitoken
+###Registering and Starting the Service
+cd 'C:\Program Files\Graylog\sidecar\'
+./graylog-sidecar.exe -service install
+./graylog-sidecar.exe -service start
 ```
+* Graylog sidecar wizard
+* * go to file explore
+* * go to this pc
+* * local disk
+* * sec350
+* * sidecar
+* * * Change URL to the wizard http://log01-sarah.sarah.local:9000/api
+* * * paste api token into section
+* * * Install, Finish
+
+###Sidecar configuration
+* Go to file explore
+* Type C:\Program Files\Graylog\sidecar\sidecar.yml into the search bar and open with notepad
+* change server_url, add -sarah.sarah.local after the. log01
+* paste the api token you created (the big string of numbers and letters) in between the quotes after server_api_token
+* file, save
+
+on log01
+```
+sudo firewall-cmd --zone=public --add-port=5044/tcp --permanent
+sudo firewall-cmd --reload
+```
+
+Deliverable 3.  Provide a screenshot showing that mgmt01 has a running sidecar on it (it is not yet forwarding events)
+* Click the three lines in the top right hand corner, click system, click sidecars, click x
+* Click the blue configuration button
+* Create configuration:  
+* * Name it (i named it NicksSpecialSauce)
+* * Click collector drop down menu, select winlogbeat on windows, click ok
+* * under output.logslash, change the hosts log01-sarah.sarah.local
+* * click the purple create button
+* go to the Collector Administration page
+
+* go to file explore
+go to this pc
+local dish
+sec350
+sidecar,
+* Change URL to the wizard http://log01-sarah.sarah.local:9000/api
+paste api token into section
+Install
