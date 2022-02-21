@@ -83,10 +83,10 @@ save
 
 
 * TO add A records, select sarah.local on Forward Lookup Zones,  right. click, select new A record
-* * web01: Name: web01-sarah.sarah.local, IP Addr: 172.16.50.3
-* * fw01: Name: fw01-sarah.sarah.local, IP Addr: 172.16.150.2
-* * fw-mgmt: Name: fw-mgmt-sarah.sarah.local, IP Addr: 172.16.200.2
+* * web01: Name: web01-sarah, IP Addr: 172.16.50.3
+* * fw01: Name: fw01-sarah, IP Addr: 172.16.150.2
+* * fw-mgmt: Name: fw-mgmt-sarah, IP Addr: 172.16.200.2
 * * mgmt01 (A record should already be there)
-* * wks01(A record should already be created)
-* * log01 (mgmt)
+* * wks01: Name: wks01-sarah, IP Addr: 172.16.150.50
+* * log01: Name: log01-sarah, IP Addr: 172.16.200.10
 ```
