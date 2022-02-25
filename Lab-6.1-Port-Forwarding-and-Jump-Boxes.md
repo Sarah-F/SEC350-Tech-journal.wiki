@@ -37,3 +37,38 @@ Deliverable 2.  Provide a screenshot similar to the one below that shows a curl 
 ```
 curl http://10.0.17.117
 ```
+
+## The Jump Box
+* 💡A Jump Box is a system, normally exposing SSH, RDP or a VPN port to a less secure network.  It is typically located within a DMZ and is used as an initial access point for remote administration.  Once authenticated to the Jump Box, you can leverage its position in the network to pivot to internal systems.  It is regularly used in industry when someone needs network access.  The JumpBox needs to be resistant to Bruteforce password attacks and be watched like a hawk. It's access to internal networks should be restricted to what it needs and no more. We are going to deploy one of these to the DMZ for our external web admin to use when administering the web server.
+
+* Deliverable 3.  Configure jump to have the following characteristics
+* * DMZ Network
+* * 172.16.50.4/29
+* * secure champuser by changing the default password
+* Provide a screenshot similar to the one below that shows the IP address, a ping to the DMZ gateway and a curl to jump's nextdoor neighbor, web01
+
+* on jump box, click edit settings, change Network adapter 1 to DMZ
+
+* open jump-SEC350-01
+```
+ls /etc/netplan
+sudo cat /etc/netplan/00-installer-config.yaml
+sudo nano /etc/netplan/00-installer-config.yaml
+  change text inside nano to...
+  network:
+    version: 2
+    renderer: networkd
+    ethernets:
+       ens160:
+          dhcp4: false
+          addresses: [172.16.50.4/29]
+          gateway4: 172.16.50.2
+          nameservers: 
+            addresses: [172.16.200.11]
+^x, y
+sudo netplan apply
+ip a
+ping -c1 172.16.50.2
+curl 172.16.50.3
+```
+https://linuxconfig.org/how-to-configure-static-ip-address-on-ubuntu-18-04-bionic-beaver-linux
