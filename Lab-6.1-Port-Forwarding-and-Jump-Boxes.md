@@ -110,17 +110,15 @@ sudo adduser sfor -disabled-password
 #to test if it worked
 sudo su - sfor
 exit
-
 cd /home/sarah/.ssh
 ls
-#ssh-copy-id sarah@10.0.17.17
-
+#ssh-copy-id champuser@10.0.17.117
 ```
-
-
-
-
-
+* on jump
+```
+sudo nano. /etc/ssh/sshd_config
+#find the PasswordAuthentication yes line and change the yes to no
+```
 
 ## Port Forward TCP/22 -> Jump
 * Create a port forward for tcp/22 on the firewall and have it redirected to jump
@@ -154,9 +152,6 @@ set firewall name WAN-to-DMZ rule 30 description "Allow WAN to ssh to jump"
 set firewall name WAN-to-DMZ rule 30 destination address 172.16.50.4
 set firewall name WAN-to-DMZ rule 30 destination port 22
 set firewall name WAN-to-DMZ rule 30 protocol tcp
-
-set firewall name WAN-to-DMZ rule 30 protocol tcp
-
 commit
 save
 ```
@@ -173,8 +168,37 @@ ssh champuser@10.0.17.117
 sudo -i
 ls /root/.ssh/known_hosts
 rm /root/.ssh/known_hosts
-ssh champuser@10.0.17.117
-
-
+ssh champuser@10.0.17.117 (don't use sudo)
 ```
+### Deliverable 4.  Provide a screenshot similar to the one above that shows a passwordless login from rw01 to jump via tcp/22 directed to fw01's eth0 IP address.
+
+## Create an account for the internal admin
+* So the external user gets into jump using an ssh key, you will still want to manage jump via SSH from mgmt01.  Make sure you have a named administrative user so you can login as something other than champuser.
+* on jump
+```
+cd
+sudo adduser sarah
+sudo usermod -aG sudo sarah
+```
+
+
+## Send Authentication Events to GrayLog
+### Deliverable 5.  Configure jump to send auth and authpriv events to GrayLog and provide a screenshot that shows authentication events from jump within your GrayLog interface.  Note, the following client drop in file works well (Don't forget to enable high precision timestamps)  Try an invalid login followed by a successful key based login as shown.  And finally the invalid ssh and valid ssh logged in graylog
+* on jump
+```
+cd /etc/rsyslog.d
+sudo nano sec350.conf
+auth,authpriv.*@172.16.200.10:1514;RYSYLOG_SyslogProtocol23Format
+^x, y
+sudo systemctl restart rsyslog
+```
+* on rw01
+```
+ssh booger@10.0.17.117
+ssh champuser@10.0.17.117
+exit
+```
+* on mgmt01, go to chrome,  type log01-sarah.sarah.local:9000 into the search bar, take a screenshot of the graylog messages
+
+
 
