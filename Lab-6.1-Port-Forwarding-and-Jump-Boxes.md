@@ -79,10 +79,23 @@ https://linuxconfig.org/how-to-configure-static-ip-address-on-ubuntu-18-04-bioni
 * 0n fw01
 ```
 configure
+show firewall name MGMT-TO-LAN 
+show firewall name LAN-to-DMZ 
 set firewall name LAN-to-DMZ rule 20 destination address 172.16.50.1-172.16.50.6
 commit
 save
 ```
+```
+* for firewall name LAN-to-DMZ rule 20, since a rule using port 22 is already created. we can just add the line of code i used, but if it wasn't there then I would have added the code..
+* * set firewall name LAN-to-DMZ rule 30 action accept
+* * set firewall name LAN-to-DMZ rule 30 destination address 172.16.50.1-172.16.50.6
+* * set firewall name LAN-to-DMZ rule 30 port 22
+* * set firewall name LAN-to-DMZ rule 30 protocol tcp
+* * set firewall name LAN-to-DMZ rule 30 source address 172.16.200.11
+* * commit
+* * save
+```
+
 * on mgmt01, open powershell with admin privileges, ssh to web01 and jump
 ```
 ssh sarah@172.16.50.3
@@ -93,5 +106,75 @@ exit
 * Passwordless account
 * on rw01, open terminal
 ```
-sudo adduser sarah -disabled-password
+sudo adduser sfor -disabled-password
+#to test if it worked
+sudo su - sfor
+exit
+
+cd /home/sarah/.ssh
+ls
+#ssh-copy-id sarah@10.0.17.17
+
 ```
+
+
+
+
+
+
+## Port Forward TCP/22 -> Jump
+* Create a port forward for tcp/22 on the firewall and have it redirected to jump
+* Adjust WAN-TO-DMZ to allow SSH into jump
+* Attempt your SSH.  You might get this message shown below.  There is a good reason for it.
+
+* Create a port forward for tcp/22 on the firewall and have it redirected to jump
+* on fw01
+```
+configure
+show nat
+set nat destination rule 30 description "Port Forward: ssh to jump"
+set nat destination rule 30 destination port 22
+set nat destination rule 30 inbound-interface eth0
+set nat destination rule 30 protocol tcp
+set nat destination rule 30 translation address 172.16.50.4
+set nat destination rule 30 translation port 22
+
+commit
+save
+``` 
+* https://support.vyos.io/en/kb/articles/nat-principles
+
+* Adjust WAN-TO-DMZ to allow SSH into jump
+* on fw01
+```
+configure
+show firewall name WAN-to-DMZ
+set firewall name WAN-to-DMZ rule 30 action accept
+set firewall name WAN-to-DMZ rule 30 description "Allow WAN to ssh to jump"
+set firewall name WAN-to-DMZ rule 30 destination address 172.16.50.4
+set firewall name WAN-to-DMZ rule 30 destination port 22
+set firewall name WAN-to-DMZ rule 30 protocol tcp
+
+set firewall name WAN-to-DMZ rule 30 protocol tcp
+
+commit
+save
+```
+
+* Attempt your SSH.  You might get this message shown below.  There is a good reason for it.
+* on rw01
+```
+ssh champuser@10.0.17.117
+```
+* 💡Remember, you logged into fw01 using ssh earlier in the semester. We are now logging into the same address but that connection is going to another server now (with a different SSH public key).  That is why you get the warning.
+* The Fix is to remove the invalid known_hosts file
+* on rw01
+```
+sudo -i
+ls /root/.ssh/known_hosts
+rm /root/.ssh/known_hosts
+ssh champuser@10.0.17.117
+
+
+```
+
