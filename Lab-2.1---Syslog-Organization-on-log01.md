@@ -38,7 +38,7 @@ Step 2- Copy Public Key to the Ubuntu Server
 
 ```
 #ip a
-#ssh-copy-id sarah@10.0.17.17
+#ssh-copy-id sarah@10.0.17.117
 ```
 
 Step 3- Log in to the Remote Server
