@@ -68,6 +68,6 @@ sudo ufw status
 sudo ufw enable
 sudo ufw status
 sudo systemctl status nginx
-sudo vi /var/www/html/index.html
+sudo nano /var/www/html/index.html
 sudo systemctl restart nginx
 ```
