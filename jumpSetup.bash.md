@@ -1,5 +1,5 @@
-wget https://github.com/Sarah-F/SEC350-Tech-journal/wiki/jumpSetup.bash
-chmod +x jumpSetup.bash
+#wget https://github.com/Sarah-F/SEC350-Tech-journal/wiki/jumpSetup.bash
+#sudo chmod +x <jumpSetup.bash>
 
 
 ```
@@ -33,13 +33,6 @@ hostname="jump-sarah"
 #command to set hostname
 hostname ${hostname}
 }
-function UserCon() {
-uN="Sarah"
-uP="Password123"
-adduser ${uN} ${uP}
-adduser ${uN} sudo
-}
 SysCon
-UserCon
 NetCon
 ```
