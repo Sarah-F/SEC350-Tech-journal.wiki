@@ -1,4 +1,4 @@
-#wget 
+#wget https://github.com/Sarah-F/SEC350-Tech-journal/wiki/edgefw01Setup.vbash
 #sudo chmod +x edgefw01Setup.vbash
 ```
 #!/bin/vbash
