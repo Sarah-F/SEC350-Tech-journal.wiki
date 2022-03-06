@@ -1,3 +1,7 @@
+wget
+chmod +x jumpSetup.bash
+
+
 ```
 #!/bin/bash
 #Storyline: Setup Jump
