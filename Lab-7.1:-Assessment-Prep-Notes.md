@@ -40,4 +40,3 @@ edge01:
 ```
 * Created a script for jump box
 
-
