@@ -1,5 +1,5 @@
-wget https://github.com/Sarah-F/SEC350-Tech-journal/wiki/jumpSetup.bash
-sudo chmod +x jumpSetup.bash
+wget https://github.com/Sarah-F/SEC350-Tech-journal/wiki/nginxSetup.vbash
+sudo chmod +x nginxSetup.vbash
 
 ```
 #!/bin/vbash
