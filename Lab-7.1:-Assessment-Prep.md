@@ -25,6 +25,18 @@ web01:
 172.16.50.3 (DMZ)
 wks01:
 172.16.150.50 (LAN)
+
+New IP's:
+traveler:
+10.0.17.47 (WAN)
+nginx:
+172.16.50.5 (DMZ)
+dhcp:
+172.16.150.5 (LAN)
+edge01:
+10.0.17.147 (WAN)
+172.16.50.2 (DMZ)???
+172.16.150.2 (LAN)???
 ```
 * Created a script for jump box
 
