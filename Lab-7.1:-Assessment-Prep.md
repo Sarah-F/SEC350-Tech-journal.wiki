@@ -1,6 +1,6 @@
 * Backed up my current fw01 configuration github
 * Took vm snap shots
-
+```
 Old IP's:
 DMZ: 172.16.50.x
 LAN: 172.16.150.x
@@ -25,7 +25,7 @@ web01:
 172.16.50.3 (DMZ)
 wks01:
 172.16.150.50 (LAN)
-
+```
 * Created a script for jump box
 
 
