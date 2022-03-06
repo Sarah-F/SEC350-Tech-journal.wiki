@@ -1,4 +1,4 @@
-wget
+wget https://github.com/Sarah-F/SEC350-Tech-journal/wiki/jumpSetup.bash
 chmod +x jumpSetup.bash
 
 
