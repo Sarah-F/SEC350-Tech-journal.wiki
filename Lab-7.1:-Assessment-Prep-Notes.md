@@ -34,9 +34,9 @@ nginx:
 dhcp:
 172.16.150.5 (LAN)
 edge01:
-10.0.17.147 (WAN)
-172.16.50.2 (DMZ)???
-172.16.150.2 (LAN)???
+10.0.17.147 (WAN) (eth0)
+172.16.50.2 (DMZ) (eth1)
+172.16.150.2 (LAN) (eth2)
 ```
 * Created a script for jump box
 
