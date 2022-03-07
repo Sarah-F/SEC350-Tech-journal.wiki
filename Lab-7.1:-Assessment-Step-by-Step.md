@@ -71,3 +71,8 @@ sudo systemctl status nginx
 sudo nano /var/www/html/index.html
 sudo systemctl restart nginx
 ```
+# on nginx
+```
+#wget https://github.com/Sarah-F/SEC350-Tech-journal/wiki/nginx.bash
+#sudo chmod +x nginx.bash
+```
