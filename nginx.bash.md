@@ -1,3 +1,5 @@
+#wget https://github.com/Sarah-F/SEC350-Tech-journal/wiki/nginx.bash
+#sudo chmod +x nginx.bash
 ```
 #!/bin/bash
 #Storyline: Setup Nginx
