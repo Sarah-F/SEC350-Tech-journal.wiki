@@ -35,6 +35,8 @@ sg vyattacfg ./nginx.vbash
 curl https://raw.githubusercontent.com/Sarah-F/SEC350-Tech-journal/main/AssessmentScripts/nginx.bash >> nginx.bash
 sudo chmod +x nginx.bash
 ```
+shit didn't work
+
 ```
 nano /etc/cloud/cloud.cfg
     #change preserve_hostname to true
