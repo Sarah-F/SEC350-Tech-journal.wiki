@@ -1,12 +1,12 @@
 # on edge, for edge fw01 setup
 ```
-wget https://github.com/Sarah-F/SEC350-Tech-journal/wiki/edgefw01Setup.vbash
+wget https://github.com/Sarah-F/SEC350-Tech-journal/blob/main/AssesmentScripts/edgefw01Setup.vbash
 sudo chmod +x edgefw01Setup.vbash
 ```
 
 # on jump box
 ```
-wget https://github.com/Sarah-F/SEC350-Tech-journal/wiki/jumpSetup.bash
+wget https://github.com/Sarah-F/SEC350-Tech-journal/blob/main/AssesmentScripts/jumpSetup.bash
 sudo chmod +x jumpSetup.bash
 ```
 * Create a named admin user
@@ -18,7 +18,7 @@ sudo usermod -aG adm sarah-adm
 
 # on edge, for nginx setup
 ```
-wget https://github.com/Sarah-F/SEC350-Tech-journal/wiki/nginxSetup.vbash
+wget https://github.com/Sarah-F/SEC350-Tech-journal/blob/main/AssesmentScripts/nginxSetup.vbash
 sudo chmod +x nginxSetup.vbash
 ```
 # on nginx
@@ -71,8 +71,16 @@ sudo systemctl status nginx
 sudo nano /var/www/html/index.html
 sudo systemctl restart nginx
 ```
+ graylog shit
+
+
+
+
+
+
+
 # on nginx
 ```
-#wget https://github.com/Sarah-F/SEC350-Tech-journal/wiki/nginx.bash
+#wget https://github.com/Sarah-F/SEC350-Tech-journal/blob/main/AssesmentScripts/nginx.bash
 #sudo chmod +x nginx.bash
 ```
