@@ -106,3 +106,28 @@ curl https://raw.githubusercontent.com/Sarah-F/SEC350-Tech-journal/main/Assessme
 chmod +x travelerFWRules.bash
 sudo ./travelerFWRules.bash
 ```
+* on traveler
+* created user, named user, edited IPv4 ethernet settings, renamed the pc https://github.com/Sarah-F/SEC350-Tech-journal/wiki/Lab-3.2-Segmentation-1 
+* port forwarding and passswordless ssh
+```
+#on edge
+configure
+show nat source
+set nat destination rule 30 description "Port Forwarding: HTTP->nginx"
+set nat destination rule 30 destination port 80
+set nat destination rule 30 inbound-interface eth0
+set nat destination rule 30 protocol tcp
+set nat destination rule 30 translation address 172.16.50.5
+set nat destination rule 30 translation port 80
+commit
+save
+```
+
+
+
+show service, 
+on dns: add ,200
+show nat destination
+must be on nginx and ssh to jump
+
+i am missing dmz to wan
