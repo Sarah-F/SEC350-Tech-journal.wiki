@@ -90,7 +90,7 @@ sudo systemctl restart nginx
 #sudo chmod +x nginx.bash
 ```
 
-# on edge
+# on edge, traveler
 ```
 wget https://github.com/Sarah-F/SEC350-Tech-journal/blob/main/AssesmentScripts/travelerFWRules.bash
 chmod +x travelerFWRules.vbash
