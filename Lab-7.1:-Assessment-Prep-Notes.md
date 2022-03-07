@@ -28,13 +28,13 @@ wks01:
 
 New IP's:
 traveler:
-10.0.17.47 (WAN)
+10.0.17.17 (WAN)
 nginx:
 172.16.50.5 (DMZ)
 dhcp:
 172.16.150.5 (LAN)
 edge01:
-10.0.17.147 (WAN) (eth0)
+10.0.17.117 (WAN) (eth0)
 172.16.50.2 (DMZ) (eth1)
 172.16.150.2 (LAN) (eth2)
 ```
