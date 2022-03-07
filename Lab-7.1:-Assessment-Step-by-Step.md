@@ -8,7 +8,7 @@
     * NetAdapter3: LAN
 * edge01 firewall setup script
 ```
-wget https://github.com/Sarah-F/SEC350-Tech-journal/blob/main/AssesmentScripts/edgefw01Setup.vbash
+wget https://raw.githubusercontent.com/Sarah-F/SEC350-Tech-journal/main/AssessmentScripts/edgefw01Setup.vbash
 chmod +x edgefw01Setup.vbash
 sg vyattacfg edgefw01Setup.vbash
 ```
@@ -18,7 +18,7 @@ sg vyattacfg edgefw01Setup.vbash
 # Setup Nginx vbash
 *  on edge, for nginx setup
 ```
-wget https://github.com/Sarah-F/SEC350-Tech-journal/blob/main/AssesmentScripts/nginxSetup.vbash
+wget https://raw.githubusercontent.com/Sarah-F/SEC350-Tech-journal/main/AssessmentScripts/nginxSetup.vbash
 sudo chmod +x nginxSetup.vbash
 sg vyattacfg nginxSetup.vbash
 
@@ -27,7 +27,7 @@ sg vyattacfg nginxSetup.vbash
 # Setup Nginx
 * on nginx
 ```
-#wget https://github.com/Sarah-F/SEC350-Tech-journal/blob/main/AssesmentScripts/nginx.bash
+#wget https://raw.githubusercontent.com/Sarah-F/SEC350-Tech-journal/main/AssessmentScripts/nginx.bash
 #sudo chmod +x nginx.bash
 ```
 
@@ -52,8 +52,13 @@ cat /etc/hosts
 
 # on edge, traveler
 ```
-wget https://github.com/Sarah-F/SEC350-Tech-journal/blob/main/AssesmentScripts/travelerFWRules.bash
+wget https://raw.githubusercontent.com/Sarah-F/SEC350-Tech-journal/main/AssessmentScripts/travelerFWRules.bash
 chmod +x travelerFWRules.vbash
 sg vyattacfg travelerFWRules.vbash
 
 ```
+
+
+
+dhcp
+wget https://raw.githubusercontent.com/Sarah-F/SEC350-Tech-journal/main/AssessmentScripts/dhcp.bash
