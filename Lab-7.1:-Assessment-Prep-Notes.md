@@ -40,3 +40,31 @@ edge01:
 ```
 * Created a script for jump box
 
+
+
+Setup Nginx vbash
+on fw01, for nginx setup
+```
+wget https://raw.githubusercontent.com/Sarah-F/SEC350-Tech-journal/main/AssessmentScripts/nginxSetup.vbash
+sudo chmod +x nginxSetup.vbash
+sg vyattacfg ./nginxSetup.vbash
+```
+
+Setup Nginx practive on jump
+on jump
+```
+#wget https://raw.githubusercontent.com/Sarah-F/SEC350-Tech-journal/main/AssessmentScripts/nginx.bash
+#sudo chmod +x nginx.bash
+```
+```
+nano /etc/cloud/cloud.cfg
+    #change preserve_hostname to true
+```
+* Change /etc/hosts as well to reflect the new hostname
+```
+cat /etc/hosts
+#output should equal
+127.0.0.1 localhost
+127.0.1.1 nginx01-sarah
+```
+
