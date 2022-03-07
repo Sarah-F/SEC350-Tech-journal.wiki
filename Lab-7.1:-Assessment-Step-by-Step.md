@@ -44,6 +44,26 @@ sudo ./nginx.bash
 ```
 * shit didn't work
 
+```
+sudo nano /etc/netplan/00-installer-config/yaml
+#put correct info inside, will be found in the nginx.bash script
+sudo hostnamectl set-hostname nginx01-sarah
+sudo useradd sarah-adm
+sudo passwd sarah-adm
+sudo usermod -aG sudo sarah-adm
+sudo nano /etc/rsyslog.d/sec350.conf
+     auth,authpriv.*@172.16.200.10:1514;RYSYLOG_SyslogProtocol23Format
+^x,y
+
+
+sudo systemctl restart rsyslog
+sudo apt install nginx -Y
+ufw allow 'Nginx HTTP'
+ufw disable
+ufw enable
+systemtctl restart nginx
+```
+
 * Change /etc/hosts as well to reflect the new hostname
 ```
 sudo nano /etc/hosts
