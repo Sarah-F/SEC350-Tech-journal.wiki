@@ -8,7 +8,7 @@
     * NetAdapter3: LAN
 * edge01 firewall setup script
 ```
-wget https://raw.githubusercontent.com/Sarah-F/SEC350-Tech-journal/main/AssessmentScripts/edgefw01Setup.vbash
+curl https://raw.githubusercontent.com/Sarah-F/SEC350-Tech-journal/main/AssessmentScripts/edgefw01Setup.vbash >> edgefw01Setup.vbash
 chmod +x edgefw01Setup.vbash
 sg vyattacfg ./edgefw01Setup.vbash
 ```
@@ -18,16 +18,21 @@ sg vyattacfg ./edgefw01Setup.vbash
 # Setup Nginx vbash
 *  on edge, for nginx setup
 ```
-wget https://raw.githubusercontent.com/Sarah-F/SEC350-Tech-journal/main/AssessmentScripts/nginxSetup.vbash
+curl https://raw.githubusercontent.com/Sarah-F/SEC350-Tech-journal/main/AssessmentScripts/nginxSetup.vbash >> nginxSetup.vbash
 sudo chmod +x nginxSetup.vbash
 sg vyattacfg ./nginxSetup.vbash
+
+#use niles script if mine doesn't work again
+curl https://raw.githubusercontent.com/nileshkhetrapal/SEC350/main/edge/nginx.vbash >> nginx.vbash
+sudo chmod +x nginx.vbash
+sg vyattacfg ./nginx.vbash
 
 ```
 
 # Setup Nginx
 * on nginx
 ```
-wget https://raw.githubusercontent.com/Sarah-F/SEC350-Tech-journal/main/AssessmentScripts/nginx.bash
+curl https://raw.githubusercontent.com/Sarah-F/SEC350-Tech-journal/main/AssessmentScripts/nginx.bash >> nginx.bash
 sudo chmod +x nginx.bash
 ```
 ```
@@ -49,12 +54,12 @@ cat /etc/hosts
 
 dhcp
 ```
-wget https://raw.githubusercontent.com/Sarah-F/SEC350-Tech-journal/main/AssessmentScripts/dhcp.bash
+curl https://raw.githubusercontent.com/Sarah-F/SEC350-Tech-journal/main/AssessmentScripts/dhcp.bash >> dhcp.bash
 sudo chmod +x dhcp.bash
 ```
 
 # on edge, traveler
 ```
-wget https://raw.githubusercontent.com/Sarah-F/SEC350-Tech-journal/main/AssessmentScripts/travelerFWRules.bash
+curl https://raw.githubusercontent.com/Sarah-F/SEC350-Tech-journal/main/AssessmentScripts/travelerFWRules.bash >> travelerFWRules.bash
 chmod +x travelerFWRules.bash
 ```
