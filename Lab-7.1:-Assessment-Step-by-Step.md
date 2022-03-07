@@ -10,7 +10,7 @@
 ```
 wget https://raw.githubusercontent.com/Sarah-F/SEC350-Tech-journal/main/AssessmentScripts/edgefw01Setup.vbash
 chmod +x edgefw01Setup.vbash
-sg vyattacfg edgefw01Setup.vbash
+sg vyattacfg ./edgefw01Setup.vbash
 ```
 * This should work and now the hostname should be back to fw1-sarah
 
@@ -20,7 +20,7 @@ sg vyattacfg edgefw01Setup.vbash
 ```
 wget https://raw.githubusercontent.com/Sarah-F/SEC350-Tech-journal/main/AssessmentScripts/nginxSetup.vbash
 sudo chmod +x nginxSetup.vbash
-sg vyattacfg nginxSetup.vbash
+sg vyattacfg ./nginxSetup.vbash
 
 ```
 
@@ -42,21 +42,19 @@ cat /etc/hosts
 127.0.1.1 nginx01-sarah
 ```
 
+
+
+
+
+
 dhcp
 ```
 wget https://raw.githubusercontent.com/Sarah-F/SEC350-Tech-journal/main/AssessmentScripts/dhcp.bash
 sudo chmod +x dhcp.bash
 ```
 
-
-
-
-
-
 # on edge, traveler
 ```
 wget https://raw.githubusercontent.com/Sarah-F/SEC350-Tech-journal/main/AssessmentScripts/travelerFWRules.bash
-chmod +x travelerFWRules.vbash
-sg vyattacfg travelerFWRules.vbash
-
+chmod +x travelerFWRules.bash
 ```
