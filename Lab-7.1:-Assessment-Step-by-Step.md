@@ -15,28 +15,6 @@ sg vyattacfg edgefw01Setup.vbash
 * This should work and now the hostname should be back to fw1-sarah
 
 
-
-
-
-
-
-
-
-
-
-
-# on jump box
-```
-wget https://github.com/Sarah-F/SEC350-Tech-journal/blob/main/AssesmentScripts/jumpSetup.bash
-sudo chmod +x jumpSetup.bash
-```
-* Create a named admin user
-```
-sudo useradd sarah-adm
-sudo usermod -aG sudo sarah-adm
-sudo usermod -aG adm sarah-adm
-```
-
 # Setup Nginx vbash
 *  on edge, for nginx setup
 ```
