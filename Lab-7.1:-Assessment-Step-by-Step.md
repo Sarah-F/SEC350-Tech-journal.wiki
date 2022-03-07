@@ -12,7 +12,7 @@ sudo chmod +x jumpSetup.bash
 ```
 * Create a named admin user
 ```
-sudo adduser sarah-adm
+sudo useradd sarah-adm
 sudo usermod -aG sudo sarah-adm
 sudo usermod -aG adm sarah-adm
 ```
@@ -57,7 +57,7 @@ cat /etc/hosts
 * Create hostname and create named admin user
 ```
 sudo hostnamectl set-hostname nginx01-sarah
-sudo adduser sarah-adm
+sudo useradd sarah-adm
 sudo usermod -aG sudo sarah-adm
 sudo usermod -aG adm sarah-adm
 ```
