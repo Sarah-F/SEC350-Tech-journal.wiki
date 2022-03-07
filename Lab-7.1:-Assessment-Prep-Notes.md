@@ -45,7 +45,7 @@ edge01:
 Setup Nginx vbash
 on fw01, for nginx setup
 ```
-wget https://raw.githubusercontent.com/Sarah-F/SEC350-Tech-journal/main/AssessmentScripts/nginxSetup.vbash
+curl https://raw.githubusercontent.com/Sarah-F/SEC350-Tech-journal/main/AssessmentScripts/nginxSetup.vbash >> nginxSetup.vbash
 sudo chmod +x nginxSetup.vbash
 sg vyattacfg ./nginxSetup.vbash
 ```
@@ -53,8 +53,8 @@ sg vyattacfg ./nginxSetup.vbash
 Setup Nginx practive on jump
 on jump
 ```
-#wget https://raw.githubusercontent.com/Sarah-F/SEC350-Tech-journal/main/AssessmentScripts/nginx.bash
-#sudo chmod +x nginx.bash
+curl https://raw.githubusercontent.com/Sarah-F/SEC350-Tech-journal/main/AssessmentScripts/nginx.bash >> nginx.bash
+sudo chmod +x nginx.bash
 ```
 ```
 nano /etc/cloud/cloud.cfg
