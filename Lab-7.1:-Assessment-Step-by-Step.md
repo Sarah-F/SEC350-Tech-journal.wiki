@@ -1,7 +1,8 @@
 # on edge, for edge fw01 setup
 ```
 wget https://github.com/Sarah-F/SEC350-Tech-journal/blob/main/AssesmentScripts/edgefw01Setup.vbash
-sudo chmod +x edgefw01Setup.vbash
+chmod +x edgefw01Setup.vbash
+sg vyattacfg edgefw01Setup.vbash
 ```
 
 # on jump box
@@ -20,7 +21,10 @@ sudo usermod -aG adm sarah-adm
 ```
 wget https://github.com/Sarah-F/SEC350-Tech-journal/blob/main/AssesmentScripts/nginxSetup.vbash
 sudo chmod +x nginxSetup.vbash
+sg vyattacfg nginxSetup.vbash
+
 ```
+
 # on nginx
 open jump-SEC350-01
 ```
@@ -71,7 +75,8 @@ sudo systemctl status nginx
 sudo nano /var/www/html/index.html
 sudo systemctl restart nginx
 ```
- graylog shit
+* Your server should be active and running.
+* On mgmt, open chrome and type 172.16.50.2 in the search engine, the words nginx01-sarah should be displayed on the screen
 
 
 
@@ -83,4 +88,12 @@ sudo systemctl restart nginx
 ```
 #wget https://github.com/Sarah-F/SEC350-Tech-journal/blob/main/AssesmentScripts/nginx.bash
 #sudo chmod +x nginx.bash
+```
+
+# on edge
+```
+wget https://github.com/Sarah-F/SEC350-Tech-journal/blob/main/AssesmentScripts/travelerFWRules.bash
+chmod +x travelerFWRules.vbash
+sg vyattacfg travelerFWRules.vbash
+
 ```
