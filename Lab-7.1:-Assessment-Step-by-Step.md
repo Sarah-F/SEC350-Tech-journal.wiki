@@ -27,10 +27,9 @@ sg vyattacfg nginxSetup.vbash
 # Setup Nginx
 * on nginx
 ```
-#wget https://raw.githubusercontent.com/Sarah-F/SEC350-Tech-journal/main/AssessmentScripts/nginx.bash
-#sudo chmod +x nginx.bash
+wget https://raw.githubusercontent.com/Sarah-F/SEC350-Tech-journal/main/AssessmentScripts/nginx.bash
+sudo chmod +x nginx.bash
 ```
-
 ```
 nano /etc/cloud/cloud.cfg
     #change preserve_hostname to true
@@ -43,7 +42,11 @@ cat /etc/hosts
 127.0.1.1 nginx01-sarah
 ```
 
-
+dhcp
+```
+wget https://raw.githubusercontent.com/Sarah-F/SEC350-Tech-journal/main/AssessmentScripts/dhcp.bash
+sudo chmod +x dhcp.bash
+```
 
 
 
@@ -57,8 +60,3 @@ chmod +x travelerFWRules.vbash
 sg vyattacfg travelerFWRules.vbash
 
 ```
-
-
-
-dhcp
-wget https://raw.githubusercontent.com/Sarah-F/SEC350-Tech-journal/main/AssessmentScripts/dhcp.bash
