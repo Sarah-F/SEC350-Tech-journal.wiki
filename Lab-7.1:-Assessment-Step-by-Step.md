@@ -42,6 +42,7 @@ curl https://raw.githubusercontent.com/Sarah-F/SEC350-Tech-journal/main/Assessme
 sudo chmod +x nginx.bash
 sudo ./nginx.bash
 ```
+* shit didn't work
 
 * Change /etc/hosts as well to reflect the new hostname
 ```
