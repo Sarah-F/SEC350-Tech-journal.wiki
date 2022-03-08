@@ -134,12 +134,14 @@ i am missing dmz to wan
 
 delete zone-policy, did this but. saved code, reenter the code. after shits fixed, commited. but didnt save
 #########put this back on
-set zone-policy zone DMZ from LAN firewall name 'LAN-to-DMZ'
-set zone-policy zone DMZ from WAN firewall name 'WAN-to-DMZ'
-set zone-policy zone DMZ interface 'eth1'
-set zone-policy zone LAN from DMZ firewall name 'DMZ-to-LAN'
-set zone-policy zone LAN from WAN firewall name 'WAN-to-LAN'
-set zone-policy zone LAN interface 'eth2'
-set zone-policy zone WAN from DMZ firewall name 'DMZ-to-WAN'
-set zone-policy zone WAN from LAN firewall name 'LAN-to-WAN'
-set zone-policy zone WAN interface 'eth0'
+```
+set zone-policy zone DMZ from LAN firewall name LAN-to-DMZ
+set zone-policy zone DMZ from WAN firewall name WAN-to-DMZ
+set zone-policy zone DMZ interface eth1
+set zone-policy zone LAN from DMZ firewall name DMZ-to-LAN
+set zone-policy zone LAN from WAN firewall name WAN-to-LAN
+set zone-policy zone LAN interface eth2
+set zone-policy zone WAN from DMZ firewall name 'DMZ-to-WAN
+set zone-policy zone WAN from LAN firewall name LAN-to-WAN
+set zone-policy zone WAN interface eth0
+```
