@@ -19,23 +19,7 @@ sg vyattacfg ./edgefw01Setup.vbash
 ```
 * This should work and now the hostname should be back to fw1-sarah
 
-## Firewall rules to manually add to edge01
-```
-configure
-show firewall rule WAN-to-DMZ
-set firewall name WAN-to-DMZ rule 1 established allowed back
-set firewall name WAN-to-DMZ rule 40 description "Allow WAN to access nginx"
-set firewall name WAN-to-DMZ rule 40 destination address 172.16.50.5
-set firewall name WAN-to-DMZ rule 40 destination port 80
-set firewall name WAN-to-DMZ rule 40 protocol tcp
-set firewall name DMZ-to-WAN rule 1 established allowed back
-set firewall name WAN-to-LAN rule 1 established allowed back
-set firewall name DMZ-to-LAN rule 1 established allowed back
-set firewall name DMZ-to-LAN rule 20 source address 172.16.50.4
-set firewall name DMZ-to-LAN rule 20 destination address 172.16.200.10
-set firewall name DMZ-to-LAN rule 20 protocol icmp
-commit
-save
+
 ```
 
 
@@ -131,3 +115,15 @@ show nat destination
 must be on nginx and ssh to jump
 
 i am missing dmz to wan
+
+
+
+set zone-policy zone DMZ from LAN firewall name LAN-to-DMZ
+set zone-policy zone DMZ from WAN firewall name WAN-to-DMZ
+set zone-policy zone DMZ interface eth1
+set zone-policy zone LAN from DMZ firewall name DMZ-to-LAN
+set zone-policy zone LAN from WAN firewall name WAN-to-LAN
+set zone-policy zone LAN interface eth2
+set zone-policy zone WAN from DMZ firewall name DMZ-to-WAN
+set zone-policy zone WAN from LAN firewall name LAN-to-WAN
+set zone-policy zone WAN interface eth0
