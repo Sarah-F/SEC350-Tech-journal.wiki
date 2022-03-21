@@ -21,3 +21,13 @@ run generate pki wireguard key-pair install interface wg0
 commit
 save
 ```
+* Note, the run command in the last line.  You can use this from within configure mode to "run" commands in system or runtime mode.
+
+## Complete the wireguard configuration on traveler
+* The following screenshot illustrates the wireguard configuration necessary to connect, your peer address will be the eth0 interface of your edge01.  Edit your tunnel configuration.  Make sure that the MGMT Network is in the list of Allowed IPs.
+* ON TRAVELER: To copy the private key made in edge for the next part of the lab, PuTTy into edge, use the command. ```show interfaces wireguard wg0 public-key``` and copy.
+* On Traveler
+* In the wireguard tab, click edit, make the text box show the following
+```
+rwFmxrrwF31YT7B4wyeWH6/NNZI1i941gIArtb+BEU8=
+```
