@@ -15,9 +15,9 @@
 configure
 set interfaces wireguard wg0 address 10.0.99.1/24
 set interfaces wireguard wg0 peer traveler-sarah allowed-ips 10.0.99.100/32
-set interfaces wireguard wg0 peer traveler-sarah N+O1J3DiQuXKgjH9N2cnAUJImOmZTIRX/3Wxuij31Tc=
+set interfaces wireguard wg0 peer traveler-sarah public-key N+O1J3DiQuXKgjH9N2cnAUJImOmZTIRX/3Wxuij31Tc=
 set interfaces wireguard wg0 port 51820
-run generate pki wireguard key-pair install interface wh0
+run generate pki wireguard key-pair install interface wg0
 commit
 save
 ```
