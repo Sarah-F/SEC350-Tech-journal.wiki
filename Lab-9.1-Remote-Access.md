@@ -12,9 +12,12 @@
 * On edge01, configure a new wireguard interface called wg0.  Here are the commands.  Use your traveler public key in your peer configuration.  You will need to figure out how to get your traveler public key to vyos.  Remember, the public key is not in and of itself sensitive.  The private key should not be revealed and should stay on traveler.
 * on edge01
 ```
+configure
 set interfaces wireguard wg0 address '10.0.99.1/24'
 set interfaces wireguard wg0 peer traveler-sarah allowed-ips '10.0.99.100/32'
 set interfaces wireguard wg0 peer traveler-sarah N+O1J3DiQuXKgjH9N2cnAUJImOmZTIRX/3Wxuij31Tc=
 set interfaces wireguard wg0 port '51820'
 run generate pki wireguard key-pair install interface wh0
+commit
+save
 ```
