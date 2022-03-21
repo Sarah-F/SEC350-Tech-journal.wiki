@@ -27,7 +27,12 @@ save
 * The following screenshot illustrates the wireguard configuration necessary to connect, your peer address will be the eth0 interface of your edge01.  Edit your tunnel configuration.  Make sure that the MGMT Network is in the list of Allowed IPs.
 * ON TRAVELER: To copy the private key made in edge for the next part of the lab, PuTTy into edge, use the command. ```show interfaces wireguard wg0 public-key``` and copy.
 * On Traveler
-* In the wireguard tab, click edit, make the text box show the following
+* In the wireguard tab, click edit, type the following under the lines the say interface and private key
 ```
-rwFmxrrwF31YT7B4wyeWH6/NNZI1i941gIArtb+BEU8=
+Address = 10.0.99.100/32
+
+[Peer]
+PublicKey = rwFmxrrwF31YT7B4wyeWH6/NNZI1i941gIArtb+BEU8=
+AllowedIPs = 10.0.99.1/32, 172.16.200.0/28
+Endpoint = 10.0.17.117:51820
 ```
