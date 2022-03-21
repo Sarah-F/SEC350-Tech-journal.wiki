@@ -32,7 +32,7 @@ save
 Address = 10.0.99.100/32
 
 [Peer]
-PublicKey = rwFmxrrwF31YT7B4wyeWH6/NNZI1i941gIArtb+BEU8=
+PublicKey = rwFmxrrwF3lYT7B4wyeWH6/NNZIli94lGIArtb+BEU8=
 AllowedIPs = 10.0.99.1/32, 172.16.200.0/28
 Endpoint = 10.0.17.117:51820
 ```
