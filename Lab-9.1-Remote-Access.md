@@ -106,8 +106,11 @@ save
 * RDP to mgmt01 from traveler
 * on traveler
 * go to search tab, type RDP, type 172.16.200.11
+* keep the rdp open but half screen it and open powershell in traveler
 ```
 ipconfig
 hostname
 ping 10.0.99.1
 ```
+Deliverable 2.  Provide a screenshot that shows a successful wireguard tunneled remote desktop connection from traveler to mgmt01 similar to the one below.
+-Take screenshot of RDP window and powershell window side by side
