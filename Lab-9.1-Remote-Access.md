@@ -36,3 +36,58 @@ PublicKey = rwFmxrrwF3lYT7B4wyeWH6/NNZIli94lGIArtb+BEU8=
 AllowedIPs = 10.0.99.1/32, 172.16.200.0/28
 Endpoint = 10.0.17.117:51820
 ```
+
+## Activate and Ping
+* You should be able to activate the tunnel on traveler.  Once you've done so, ping the server end of the wireguard tunnel (10.0.99.1) from traveler's end (10.0.99.100)
+
+## Firewalls
+#### VPN-TO-LAN
+* Create a firewall for VPN TO LAN communication such that.
+* Source Address 10.0.99.100 can initiate a connection to mgm01's IP address over tcp/3389.
+* on edge01
+```
+configure
+set firewall name VPN-to-LAN default-action drop
+set firewall name VPN-to-LAN enable-default-log
+set firewall name VPN-to-LAN rule 10 action accept
+set firewall name VPN-to-LAN rule 10 destination address 172.16.200.11
+set firewall name VPN-to-LAN rule 10 destination port 3389
+set firewall name VPN-to-LAN rule 10 protocol tcp
+set firewall name VPN-to-LAN rule 10 source address 10.0.99.100
+commit
+save
+```
+
+#### LAN-TO-VPN
+* Create a firewall for LAN TO VPN communication such that established connections are allowed back.
+```
+configure
+set firewall name VPN-to-LAN default-action drop
+set firewall name VPN-to-LAN enable-default-log
+set firewall name VPN-to-LAN rule 1 action accept
+set firewall name VPN-to-LAN rule 1 state established enable
+commit
+save
+```
+
+#### VPN Zone
+* Create a zone policy attached to the wg0 interface and relate the two firewalls you've just created to that zone.
+```
+configure
+set zone-policy zone LAN from VPN firewall name VPN-to-LAN
+set zone-policy zone VPN from LAN firewall name LAN-to-VPN
+set zone-policy zone VPN interface wg0
+```
+
+#### FW-MGMT LAN-TO-MGMT
+* Augment your existing LAN-TO-MGMT rules that essentially duplicates the VPN-TO-LAN rule.
+```
+configure
+set firewall name LAN-to-MGMT rule 40 action accept
+set firewall name LAN-to-MGMT rule 40 destination address 172.16.200.11
+set firewall name LAN-to-MGMT rule 40 destination port 338
+set firewall name LAN-to-MGMT rule 40 protocol tcp 
+set firewall name LAN-to-MGMT rule 40 source address 10.0.99.100
+commit
+save
+```
