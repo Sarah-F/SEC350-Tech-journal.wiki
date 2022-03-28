@@ -83,13 +83,14 @@ save
 
 #### FW-MGMT LAN-TO-MGMT
 * Augment your existing LAN-TO-MGMT rules that essentially duplicates the VPN-TO-LAN rule.
+* Go to fw-mgmt
 ```
 configure
-set firewall name LAN-to-MGMT rule 40 action accept
-set firewall name LAN-to-MGMT rule 40 destination address 172.16.200.11
-set firewall name LAN-to-MGMT rule 40 destination port 338
-set firewall name LAN-to-MGMT rule 40 protocol tcp 
-set firewall name LAN-to-MGMT rule 40 source address 10.0.99.100
+set firewall name LAN-to-MGMT rule 30 action accept
+set firewall name LAN-to-MGMT rule 30 destination address 172.16.200.11
+set firewall name LAN-to-MGMT rule 30 destination port 338
+set firewall name LAN-to-MGMT rule 30 protocol tcp 
+set firewall name LAN-to-MGMT rule 30 source address 10.0.99.100
 commit
 save
 ```
