@@ -94,3 +94,12 @@ set firewall name LAN-to-MGMT rule 30 source address 10.0.99.100
 commit
 save
 ```
+
+## RDP
+* Figure out how to enable RDP on mgmt01, this should be restricted to your administrative named user.
+* on mgmt01
+1. Go to Server Manager, go to the Remote Desktop property. This will currently say "Disabled". Click on this.
+In the System Properties window, in the Remote Desktop section, click "Allow remote connections to this computer"
+Click "Select Users" and add your desired administrative user. Click "OK"
+Click "Apply" and "OK".
+Refresh Server Manager. Remote Desktop should be enabled now.
