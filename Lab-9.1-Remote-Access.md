@@ -88,7 +88,7 @@ save
 configure
 set firewall name LAN-to-MGMT rule 30 action accept
 set firewall name LAN-to-MGMT rule 30 destination address 172.16.200.11
-set firewall name LAN-to-MGMT rule 30 destination port 338
+set firewall name LAN-to-MGMT rule 30 destination port 3389
 set firewall name LAN-to-MGMT rule 30 protocol tcp 
 set firewall name LAN-to-MGMT rule 30 source address 10.0.99.100
 commit
@@ -98,8 +98,16 @@ save
 ## RDP
 * Figure out how to enable RDP on mgmt01, this should be restricted to your administrative named user.
 * on mgmt01
-1. Go to Server Manager, go to the Remote Desktop property. This will currently say "Disabled". Click on this.
-In the System Properties window, in the Remote Desktop section, click "Allow remote connections to this computer"
-Click "Select Users" and add your desired administrative user. Click "OK"
-Click "Apply" and "OK".
-Refresh Server Manager. Remote Desktop should be enabled now.
+1. Go to Server Manager, select Local Server, go to the Remote Desktop property, click on the word 'Disabled'
+2. In the System Properties window, go to the Remote section, look for the Remote Desktop section, click 'Allow remote connections to this computer'
+3. Click Apply and OK
+4. Refresh Server Manager. Remote Desktop should be enabled now.
+
+* RDP to mgmt01 from traveler
+* on traveler
+* go to search tab, type RDP, type 172.16.200.11
+```
+ipconfig
+hostname
+ping 10.0.99.1
+```
