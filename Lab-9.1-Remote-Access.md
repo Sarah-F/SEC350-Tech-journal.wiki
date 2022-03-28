@@ -62,10 +62,10 @@ save
 * Create a firewall for LAN TO VPN communication such that established connections are allowed back.
 ```
 configure
-set firewall name VPN-to-LAN default-action drop
-set firewall name VPN-to-LAN enable-default-log
-set firewall name VPN-to-LAN rule 1 action accept
-set firewall name VPN-to-LAN rule 1 state established enable
+set firewall name LAN-to-VPN default-action drop
+set firewall name LAN-to-VPN enable-default-log
+set firewall name LAN-to-VPN rule 1 action accept
+set firewall name LAN-to-VPN rule 1 state established enable
 commit
 save
 ```
