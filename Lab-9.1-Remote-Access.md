@@ -77,6 +77,8 @@ configure
 set zone-policy zone LAN from VPN firewall name VPN-to-LAN
 set zone-policy zone VPN from LAN firewall name LAN-to-VPN
 set zone-policy zone VPN interface wg0
+commit
+save
 ```
 
 #### FW-MGMT LAN-TO-MGMT
