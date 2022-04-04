@@ -109,7 +109,6 @@ sudo update-ca-certificates
 * * on nginx
 ```
 #Creating and Signing a Practice Certificate Request
-sudo dnf install openssl
 mkdir ~/practice-csr
 cd ~/practice-csr
 openssl genrsa -out nginx.key
