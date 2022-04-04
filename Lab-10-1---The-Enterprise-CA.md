@@ -120,6 +120,9 @@ sudo openssl req -new -key nginx.key -out nginx.req
     EMAIL      "admin@sec350.net"
 openssl req -in nginx.req -noout -subject
 scp nginx.req sarah@172.16.200.12:/tmp/nginx.req
+   (if this doesn't work, ssh/putty into nginx from mgmt01, ```cat 
+   nginx.req```, copy the nginx.req cert from nginx, ssh/putty to the ca box, 
+   ```nano /tmp/ca.crt```, paste cert on ca, x,y)
 #Signing a CSR
 cd ~/easy-rsa
 ./easyrsa import-req /tmp/nginx.req nginx
