@@ -91,4 +91,8 @@ nano /tmp/ca.crt
 * go to ca box
 scp ca.crt sarah@172.16.50.5:/tmp/ca.crt
 (if this doesn't work, ssh into ca from mgmt01 copy the ca.cert from ca to the nano file on nginx)
+
+* on nginx
+sudo cp /tmp/ca.crt /etc/pki/ca-trust/source/anchors/
+update-ca-trust
 ```
