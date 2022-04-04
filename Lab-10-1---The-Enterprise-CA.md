@@ -109,8 +109,6 @@ sudo update-ca-certificates
 * * on nginx
 ```
 #Creating and Signing a Practice Certificate Request
-mkdir ~/practice-csr
-cd ~/practice-csr
 openssl genrsa -out nginx.key
 openssl req -new -key nginx.key -out nginx.req
     COUNTRY    "US"
