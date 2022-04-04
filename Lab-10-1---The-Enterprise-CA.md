@@ -110,14 +110,14 @@ sudo update-ca-certificates
 ```
 #Creating and Signing a Practice Certificate Request
 sudo openssl genrsa -out nginx.key
-openssl req -new -key nginx.key -out nginx.req
+sudo openssl req -new -key nginx.key -out nginx.req
     COUNTRY    "US"
     PROVINCE   "Vermont"
     CITY       "Burlington"
     ORG        "Champlain College"
-    EMAIL      "admin@sec350.net"
     OU         "SEC350"
     COMMON NAME"nginx01-sarah"
+    EMAIL      "admin@sec350.net"
 openssl req -in nginx.req -noout -subject
 scp nginx.req sarah@172.16.200.12:/tmp/nginx.req
 #Signing a CSR
