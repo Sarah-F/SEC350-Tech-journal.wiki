@@ -90,11 +90,5 @@ cat /easy-rsa/pki/ca.crt (i had to cd easy-rsa, cd pki, cat ca.crt)
 nano /tmp/ca.crt
 * go to ca box
 scp ca.crt sarah@172.16.50.5:/tmp/ca.crt
-
-```
-
-* on nginx
-```
-nano /tmp/ca.crt
-
+(if this doesn't work, ssh into ca from mgmt01 copy the ca.cert from ca to the nano file on nginx)
 ```
