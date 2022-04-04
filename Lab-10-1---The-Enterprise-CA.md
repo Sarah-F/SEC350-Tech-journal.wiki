@@ -96,3 +96,39 @@ scp ca.crt sarah@172.16.50.5:/tmp/ca.crt
 sudo cp /tmp/ca.crt /usr/local/share/ca-certificates/
 sudo update-ca-certificates
 ```
+
+## nginx
+* https://www.digitalocean.com/community/tutorials/how-to-set-up-and-configure-a-certificate-authority-ca-on-centos-8
+* create a key and certificate signing request on nginx
+* transfer the csr from nginx to ca
+* sign the nginx certificate
+* return the signed certificate to nginx
+* configure nginx for ssl
+* on mgmt, make sure your ca's public certificate is trusted.
+* make sure that nginx's "Common name" matches the the name in DNS
+* * on nginx
+```
+#Creating and Signing a Practice Certificate Request
+sudo dnf install openssl
+mkdir ~/practice-csr
+cd ~/practice-csr
+openssl genrsa -out nginx.key
+openssl req -new -key nginx.key -out nginx.req
+    COUNTRY    "US"
+    PROVINCE   "Vermont"
+    CITY       "Burlington"
+    ORG        "Champlain College"
+    EMAIL      "admin@sec350.net"
+    OU         "SEC350"
+    COMMON NAME"nginx01-sarah"
+openssl req -in nginx.req -noout -subject
+scp nginx.req sarah@172.16.200.12:/tmp/nginx.req
+#Signing a CSR
+cd ~/easy-rsa
+./easyrsa import-req /tmp/nginx.req nginx
+./easyrsa sign-req server nginx
+scp pki/issued/nginx.crt sarah@172.16.50.5:/tmp
+scp pki/ca.crt sarah@172.16.50.5:/tmp
+
+
+```
