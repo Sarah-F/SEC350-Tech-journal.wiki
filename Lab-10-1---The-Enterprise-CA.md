@@ -94,5 +94,5 @@ scp ca.crt sarah@172.16.50.5:/tmp/ca.crt
 
 * on nginx
 sudo cp /tmp/ca.crt /usr/local/share/ca-certificates/
-update-ca-certificates
+sudo update-ca-certificates
 ```
