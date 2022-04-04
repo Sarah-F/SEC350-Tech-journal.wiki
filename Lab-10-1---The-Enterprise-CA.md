@@ -58,7 +58,7 @@ firewall-cmd --list-all
 ```
 
 # linux certificate authority
-https://docs.rockylinux.org/guides/security/firewalld-beginners/ https://www.digitalocean.com/community/tutorials/how-to-set-up-and-configure-a-certificate-authority-ca-on-centos-8
+https://www.digitalocean.com/community/tutorials/how-to-set-up-and-configure-a-certificate-authority-ca-on-centos-8
 * on ca-sec350 box
 ```
 #Step 1 — Install Easy-RSA
@@ -83,8 +83,18 @@ nano vars
     set_var EASYRSA_REQ_OU "SEC350"
 ^x,y
 ./easyrsa build-ca
+Step 4 — Distributing your Certificate Authority’s Public Certificate
+cat /easy-rsa/pki/ca.crt (i had to cd easy-rsa, cd pki, cat ca.crt) 
 
+* go to nginx01
+nano /tmp/ca.crt
+* go to ca box
+scp ca.crt sarah@172.16.50.5:/tmp/ca.crt
 
 ```
 
-https://www.digitalocean.com/community/tutorials/how-to-set-up-and-configure-a-certificate-authority-ca-on-centos-8
+* on nginx
+```
+nano /tmp/ca.crt
+
+```
