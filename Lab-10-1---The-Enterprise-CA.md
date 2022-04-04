@@ -1,0 +1,90 @@
+# The Enterprise CA
+
+* 💡Dealing with CA's is not an uncommon activity for Networking, Cyber Security and System Administration professionals.  You've been given a new Rocky Linux system called ca. Your job is to install a certificate authority on this system so that certificates can be signed and issued to nginx and https services can be migrated to tls.
+
+## ca
+* on ca-sec350 box
+* * change network adapter 1 to mgmt
+```
+# This system goes on MGMT with the IP address of 172.16.200.12/28
+nmtui
+* select edit a connection
+* select ens192
+* change ipv4 setting from automatic to manual
+* click show
+* Address = 172.16.200.12/28
+* Gateway and DNS = 172.16.200.2
+
+# This system should be called ca-yourname, Set hostname:
+hostnamectl set-hostname ca-sarah
+
+# Create a sudo user
+useradd sarah
+passwd sarah
+usermod -aG wheel sarah
+```
+* go to mgmt 
+* to put ca on in DNS, create a and ptr records
+```
+* Go to server manager, go to the DNS section, right click on MGMT01-SARAH, select DNS manager, To add A records, select sarah.local on Forward Lookup Zones,  right. click, select new A record, select add accompanying PTR record
+* * ca: Name: ca-sarah, IP Addr: 172.16.200.12
+```
+
+* You should only be able to access this system from mgmt01 using ssh, this will require host firewall changes on ca (not fw-mgmt) to include rich firewall rules that restrict by source address and destination port/protocol.
+* ca firewall rules
+* on the ca box
+```
+* Firewalld
+systemctl enable --now firewalld
+systemctl start firewalld
+systemctl status firewalld
+systemctl stop firewalld
+systemctl restart firewalld
+firewall-cmd --reload
+firewall-cmd --list-all
+firewall-cmd --zone=public --remove-service=ssh
+firewall-cmd --list-all
+systemctl restart firewalld
+
+* Rich rule
+firewall-cmd --permanent --zone=public --add-rich-rule='rule family="ipv4" source address="172.16.200.11/28" service name="ssh" accept'
+firewall-cmd --reload
+```
+
+## Deliverable 1.  Provide a screenshot of ca's host based firewall configuration.
+* on ca-sec350 box
+```
+firewall-cmd --list-all
+```
+
+# linux certificate authority
+https://docs.rockylinux.org/guides/security/firewalld-beginners/ https://www.digitalocean.com/community/tutorials/how-to-set-up-and-configure-a-certificate-authority-ca-on-centos-8
+* on ca-sec350 box
+```
+#Step 1 — Install Easy-RSA
+sudo dnf install epel-release
+sudo dnf install easy-rsa
+#Step 2 — Preparing a Public Key Infrastructure Directory
+mkdir ~/easy-rsa
+ln -s /usr/share/easy-rsa/3/* ~/easy-rsa/
+chmod 700 /home/sarah/easy-rsa
+cd ~/easy-rsa
+./easyrsa init-pki
+#Step 3 — Creating a Certificate Authority
+sudo dnf install nano
+cd ~/easy-rsa
+nano vars
+    ~/easy-rsa/vars
+    set_var EASYRSA_REQ_COUNTRY "US"
+    set_var EASYRSA_REQ_PROVINCE "Vermont"
+    set_var EASYRSA_REQ_CITY "Burlington"
+    set_var EASYRSA_REQ_ORG "Champlain College"
+    set_var EASYRSA_REQ_EMAIL "admin@sec350.net"
+    set_var EASYRSA_REQ_OU "SEC350"
+^x,y
+./easyrsa build-ca
+
+
+```
+
+https://www.digitalocean.com/community/tutorials/how-to-set-up-and-configure-a-certificate-authority-ca-on-centos-8
