@@ -109,7 +109,7 @@ sudo update-ca-certificates
 * * on nginx
 ```
 #Creating and Signing a Practice Certificate Request
-openssl genrsa -out nginx.key
+sudo openssl genrsa -out nginx.key
 openssl req -new -key nginx.key -out nginx.req
     COUNTRY    "US"
     PROVINCE   "Vermont"
