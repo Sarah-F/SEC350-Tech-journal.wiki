@@ -108,7 +108,7 @@ sudo update-ca-certificates
 * make sure that nginx's "Common name" matches the the name in DNS
 * * on nginx
 ```
-#Creating and Signing a Practice Certificate Request
+## Creating and Signing a Practice Certificate Request
 sudo openssl genrsa -out nginx.key
 sudo openssl req -new -key nginx.key -out nginx.req
     COUNTRY    "US"
@@ -126,10 +126,28 @@ scp nginx.req sarah@172.16.200.12:/tmp/nginx.req
 * go back to ca box
 #Signing a CSR
 cd ~/easy-rsa
-./easyrsa import-req /tmp/nginx.req nginx
+./easyrsa import-req /home/sarah/nginx.req nginx
 ./easyrsa sign-req server nginx
-scp pki/issued/nginx.crt sarah@172.16.50.5:/tmp
-scp pki/ca.crt sarah@172.16.50.5:/tmp
-
+scp pki/issued/nginx.crt sarah@172.16.50.5
+scp pki/ca.crt sarah@172.16.50.5
+```
+## Configuring nginx to use ssl/tls
+```
+sudo mkdir /etc/nginx/ssl
+sudo cp /nginx.key /etc/nginx/ssl
+sudo cp /nginx.req /etc/nginx/ssl
+sudo nano /etc/nginx/sites-available/default
+#Uncomment the lines that say
+    -listen 443 ssl default_server;
+    -listen [::]:443 ssl default_server;
+#Under that add the following two lines
+    ssl_certificate /etc/nginx/ssl/nginx.req;
+    ssl_certificate_key /etc/nginx/ssl/nginx.key;
+^x,y
+sudo systemctl reload nginx
 
 ```
+
+
+Deliverable 2.  Provide a screenshot that shows a chrome browser on mgmt01 accessing nginx over https.  The lock logo should appear (it won't be green) and the certificate should be "ok"
+* Go to mgmt01, open chrome, type ```nginx01-sarah``` into search bar
