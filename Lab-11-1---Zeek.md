@@ -12,9 +12,9 @@
 hostnamectl set-hostname zeek-sarah
 
 # Create a sudo user
-useradd sarah
+adduser sarah
 passwd sarah
-usermod -aG wheel sarah
+usermod -aG sudo sarah
 ```
 link to get rid of $ where user and hostname should be https://askubuntu.com/questions/388440/why-is-there-no-name-showing-at-the-command-line
 ```
