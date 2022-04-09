@@ -13,9 +13,11 @@
 hostnamectl set-hostname zeek-sarah
 
 # Create a sudo user
-adduser sarah
-passwd sarah
-usermod -aG sudo sarah
+sudo adduser sarah
+sudo passwd sarah
+sudo usermod -aG sudo sarah
+sudo usermod -aG adm sarah
+
 ```
 link to get rid of $ where user and hostname should be https://askubuntu.com/questions/388440/why-is-there-no-name-showing-at-the-command-line
 ```
@@ -43,9 +45,9 @@ network:
 * * on edge
 ```
 configure
-set firewall name DMA-to-WAN rule 60 action accept
-set firewall name DMA-to-WAN rule 60 description "allow zeek to connect to the web"
-set firewall name DMA-to-WAN rule 60 source address 172.16.50.2
+set firewall name DMZ-to-WAN rule 60 action accept
+set firewall name DMZ-to-WAN rule 60 description "allow zeek to connect to the web"
+set firewall name DMZ-to-WAN rule 60 source address 172.16.50.2
 commit
 save
 ```
