@@ -45,9 +45,10 @@ network:
 * * on edge
 ```
 configure
+show firewall name DMZ-to-WAN rule 60
 set firewall name DMZ-to-WAN rule 60 action accept
 set firewall name DMZ-to-WAN rule 60 description "allow zeek to connect to the web"
-set firewall name DMZ-to-WAN rule 60 source address 172.16.50.2
+set firewall name DMZ-to-WAN rule 60 source address 172.16.50.3
 commit
 save
 ```
