@@ -130,26 +130,48 @@ scp nginx.req sarah@172.16.200.12:/tmp/nginx.req
 cd ~/easy-rsa
 ./easyrsa import-req /home/sarah/nginx.req nginx
 ./easyrsa sign-req server nginx
-scp pki/issued/nginx.crt sarah@172.16.50.5
-scp pki/ca.crt sarah@172.16.50.5
+scp pki/issued/nginx.crt sarah@172.16.50.5:
+(if this doesn't work, go to mgmt01, open powershell, ssh into ca from mgmt01,
+```
+cd easy-rsa/pki/issued
+cat nginx.crt
+-copy the nginx.crt from ca
+-paste it in notepad, copy from notepad
+-putty into nginx (172.16.50.5)
+sudo vi nginx.crt 
+-paste crt
+esc, :wq
+``` 
+   
 ```
 ## Configuring nginx to use ssl/tls
 ```
 sudo mkdir /etc/nginx/ssl
 sudo cp /nginx.key /etc/nginx/ssl
-sudo cp /nginx.req /etc/nginx/ssl
+sudo cp /nginx.crt /etc/nginx/ssl
 sudo nano /etc/nginx/sites-available/default
 #Uncomment the lines that say
     -listen 443 ssl default_server;
     -listen [::]:443 ssl default_server;
 #Under that add the following two lines
-    ssl_certificate /etc/nginx/ssl/nginx.req;
+    ssl_certificate /etc/nginx/ssl/nginx.crt;
     ssl_certificate_key /etc/nginx/ssl/nginx.key;
 ^x,y
+sudo systemctl start nginx
+sudo systemctl status nginx
 sudo systemctl reload nginx
-
+```
+## Add CA cert to Trusted Root Authorities on Windows
+### Step 1 - getting the crt on mgmt
+* on mgmt
+```
+-putty into ca box
+ca /easy-rsa/pki
+ls
+cat ca.crt
+-copy the contents and paste it into a notepad file, save the file as ca.crt
+right click on the ca.crt, select local,,,, place all certificates in the following store, browse, trusted root certification authoritues, next, certification store selected by user
 ```
 
-
 Deliverable 2.  Provide a screenshot that shows a chrome browser on mgmt01 accessing nginx over https.  The lock logo should appear (it won't be green) and the certificate should be "ok"
-* Go to mgmt01, open chrome, type ```nginx01-sarah``` into search bar
+* Go to mgmt01, open chrome, type ```https://nginx01-sarah``` into search bar
