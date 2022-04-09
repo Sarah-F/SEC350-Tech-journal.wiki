@@ -95,4 +95,52 @@ echo 'deb http://download.opensuse.org/repositories/security:/zeek/xUbuntu_20.04
 curl -fsSL https://download.opensuse.org/repositories/security:zeek/xUbuntu_20.04/Release.key | gpg --dearmor | sudo tee /etc/apt/trusted.gpg.d/security_zeek.gpg > /dev/null
 sudo apt update
 sudo apt install zeek
+* Select the defaults if presented with any package configuration screens for Postfix.
+```
+
+
+### node.cfg
+```
+sudo nano /opt/zeek/etc/node.cfg
+#make the contents look like the following
+
+#[zeek]
+#type=standalone
+#host=localhost
+#interface=eth0
+(make sure this part is commented out)
+
+#SEC350
+[logger]
+type=logger
+host=zeek-sarah
+#
+[manager]
+type=manager
+host=zeek-sarah
+#
+[proxy-1]
+type=proxy
+host=zeek-sarah
+#
+[worker-1]
+type=worker
+host=zeek-sarah
+interface=ens160
+#
+[worker-2]
+type=worker
+host=zeek-sarah
+interface=ens192
+^x,y
+```
+
+### networks.cfg
+```
+sudo nano /opt/zeek/etc/networks.cfg
+-comment out white lines
+#SEC350 NETWORKS
+172.16.50.0/29  SEC350-DMZ
+172.16.200.0/28 SEC350-MGMT
+^x,y
 ```
