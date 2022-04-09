@@ -8,8 +8,9 @@
 * on zeek box
 * * change network adapter 1 to DMZ
 * * change network adapter 2 to MGMT
-* * set user and hostname
 ```
+# set user and hostname
+
 hostnamectl set-hostname zeek-sarah
 
 # Create a sudo user
@@ -35,14 +36,25 @@ network:
       gateway4: 172.16.50.2
       nameservers:
         addresses: [172.16.50.2]
-      eth192:
-        dhcp4: no
-        addresses: [172.16.200.13/28]
-    version: 2
+    ens192:
+      dhcp4: no
+      addresses: [172.16.200.13/28]
+  version: 2
 ^x,y
+sudo netplan apply
+ip a
 ```
-* * Make sure that your zeek system is able to reach the Internet, this would involve a DMZ-to-WAN rule for zeek that is wide open, you can disable it later.
-* * on edge
+DNS and Firewall
+* Make sure that your zeek system is able to reach the Internet, this would involve a DMZ-to-WAN rule for zeek that is wide open, you can disable it later.
+* Create a DNS entry pointing to zeeks management ip address
+* Create a firewall rule on edge01 that allows zeek to temporarily get to the internet
+* on mgmt
+```
+* Go to server manager, go to the DNS section, right click on MGMT01-SARAH, select DNS manager, To add A records, select sarah.local on Forward Lookup Zones,  right. click, select new A record, select add accompanying PTR record
+* * zeek: Name: zeek-sarah, IP Addr: 172.16.200.13
+```
+
+* on edge
 ```
 configure
 show firewall name DMZ-to-WAN rule 60
@@ -52,4 +64,35 @@ set firewall name DMZ-to-WAN rule 60 source address 172.16.50.3
 commit
 save
 ```
+## NTP
+* Install the ntp apt package and configure the service to start on boot, then start it.
+* verify ntp is working correctly using the command
+* on zeek
+```
+sudo apt-get install ntp
+# to check if ntp is enables: sudo systemctl is-enabled ntp
+sudo systemctl enable ntp
+ntpq -p #do this to verify that ntp is working
+```
 
+Deliverable 1.  Provide a screenshot similar to the one below that shows 
+* You are accessing zeek via mgmt01 and SSH
+* You have given zeek a hostname and a named user
+* You can ping google.com
+* You can issue an apt update as your named sudo user and it works.
+* on mgmt, open putty, ssh 172.16.200.13
+```
+hostname
+whoami
+ping google.com
+sudo apt update
+```
+
+## Installing Zeek
+* on zeek
+```
+echo 'deb http://download.opensuse.org/repositories/security:/zeek/xUbuntu_20.04/ /' | sudo tee /etc/apt/sources.list.d/security:zeek.list
+curl -fsSL https://download.opensuse.org/repositories/security:zeek/xUbuntu_20.04/Release.key | gpg --dearmor | sudo tee /etc/apt/trusted.gpg.d/security_zeek.gpg > /dev/null
+sudo apt update
+sudo apt install zeek
+```
