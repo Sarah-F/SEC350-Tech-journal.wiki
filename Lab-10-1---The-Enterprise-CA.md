@@ -19,10 +19,12 @@ nmtui
 hostnamectl set-hostname ca-sarah
 
 # Create a sudo user
-useradd sarah
+adduser sarah
 passwd sarah
 usermod -aG wheel sarah
 ```
+link to get rid of $ where user and hostname should be https://askubuntu.com/questions/388440/why-is-there-no-name-showing-at-the-command-line
+
 * go to mgmt 
 * to put ca on in DNS, create a and ptr records
 ```
