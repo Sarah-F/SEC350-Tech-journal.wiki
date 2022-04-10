@@ -100,6 +100,7 @@ sudo apt install zeek
 
 
 ### node.cfg
+* on zeek
 ```
 sudo nano /opt/zeek/etc/node.cfg
 #make the contents look like the following
@@ -136,6 +137,8 @@ interface=ens192
 ```
 
 ### networks.cfg
+* Make sure you adjust the hostnames and the interfaces you are using for your DMZ and MGMT networks
+* on zeek
 ```
 sudo nano /opt/zeek/etc/networks.cfg
 -comment out white lines
@@ -143,4 +146,10 @@ sudo nano /opt/zeek/etc/networks.cfg
 172.16.50.0/29  SEC350-DMZ
 172.16.200.0/28 SEC350-MGMT
 ^x,y
+```
+
+### json logging and log rotation
+* Zeek and its predecessor Bro, log in a pipe delimited format which is kind of hard to read and even harder to parse.  We can change this default by modifying the local.zeek file.  Append the following to the end of the /opt/zeek/share/zeek/site/local.zeek file
+```
+
 ```
