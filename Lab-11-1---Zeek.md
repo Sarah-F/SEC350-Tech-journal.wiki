@@ -225,3 +225,8 @@ grep vt.gov dns.log
 sudo firewall-cmd --zone=public --add-port=13514/tcp --permanent
 sudo firewall-cmd --reload
 ```
+* on mgmt01
+-go to chrom
+-type 172.16.200.10:900/systems/inputs into search bar
+-go to select input search bar, scroll to 'Gelf Zeek', if you don't find Gelf Zeek click find more input
+--type 'zeek' into the search bar
