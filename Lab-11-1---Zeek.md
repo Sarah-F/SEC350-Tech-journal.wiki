@@ -226,7 +226,22 @@ sudo firewall-cmd --zone=public --add-port=13514/tcp --permanent
 sudo firewall-cmd --reload
 ```
 * on mgmt01
--go to chrom
--type 172.16.200.10:900/systems/inputs into search bar
--go to select input search bar, scroll to 'Gelf Zeek', if you don't find Gelf Zeek click find more input
---type 'zeek' into the search bar
+```
+-go to chrome
+-type 172.16.200.10:9000/systems/inputs into search bar
+-go to select input search bar, scroll to 'Gelf TCP', launch input, change the following inputs
+--Title: Gelf Zeek
+--Port: 13514
+-save
+```
+## Create a new index on graylog called ZeekIDS
+* An index is an elastic search index that allows us to segregate the management of messages into separate entities.
+* on mgmt
+```
+-go to chrome
+-type 172.16.200.10:9000/systems/inputs into search bar
+-scroll down to local inputs, Gelf Zeek, Manage Extractors, get started
+-Add extractor, message ID
+-In a separate tab type 172.16.200.10:9000 into chrome bar
+
+```
