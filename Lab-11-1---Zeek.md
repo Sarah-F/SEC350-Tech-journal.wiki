@@ -150,6 +150,39 @@ sudo nano /opt/zeek/etc/networks.cfg
 
 ### json logging and log rotation
 * Zeek and its predecessor Bro, log in a pipe delimited format which is kind of hard to read and even harder to parse.  We can change this default by modifying the local.zeek file.  Append the following to the end of the /opt/zeek/share/zeek/site/local.zeek file
+* on zeek
 ```
+sudo nano /opt/zeek/share/zeek/site/local.zeek
+-scroll to the bottom of the file and add the following under the line that says # @load packages
+@load policy/tuning/json-logs.zeek
+^x,y
+```
+* Adjust the log rotation value in /opt/zeek/etc so that to rotates every 86400 seconds (once a day)
+* on zeek
+```
+sudo nano /opt/zeek/etc/zeekctl.cfg
+-go to the 'LogRotationInterval = 3600' line
+-delete the 3600 and replace it with 86400
+^x,y
+```
+### Adjusting root's PATH
+* The following screenshot shows how to add /opt/zeek/bin to root's path.  The last line shown in the example .profile should be added to yours.  All zeek work needs to happen as the root user as nearly all actions are highly privileged
+* on zeek
+```
+sudo -i
+sudo nano .profile
+-add the following line at the end of the file under the line that starts with mesg
+/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/snap/bin:/opt/zeek/bin:/opt/zeek/bin
+^x,y
+pwd
+tail -n 1 .profile
+source .profile
+echo $PATH
+```
+
+## Deliverable 2.  The following console session shows how to use zeekctl to "deploy" or new configuration.  Deploy your configuration and provide a screenshot showing the successful deployment similar to the one below.
+* on zeek
+```
+pwd
 
 ```
