@@ -189,4 +189,39 @@ status
 ```
 
 ## Zeek Local Logs
+## Generating some noise (logs):
+* On mgmt01, navigate to the website of your choice and do a nslookup of another site as illustrated in the following screenshot.
+* on mgmg01
+```
+-open chrome
+-type vermont.gov in serach bar
+-open command prompt
+nslookup bbc.com
+```
 
+## Deliverable 3.  Provide a screenshot that shows the entry of your dns lookup in the dns.log file similar to the one below.
+* on mgmt
+```
+-putty into zeek
+sudo -i
+cd /opt/zeek/logs
+ls -l current
+cd current
+ls
+grep bbc.com dns.log
+```
+
+## Deliverable 4.  You should also be able to find the web host you went to (unless it was cached).  Provide a screenshot similar to the one below.
+* on mgmt
+```
+grep vt.gov dns.log
+```
+💡The http.log used to be a great resource but as more and more sites begin to use ssl, you will not find to many useful thing here.
+
+## Creating a GrayLog GELF input source
+* This GELF input is using tcp/13514, this needs to be added to your centos firewall on log01.
+* on log01
+```
+sudo firewall-cmd --zone=public --add-port=13514/tcp --permanent
+sudo firewall-cmd --reload
+```
