@@ -172,7 +172,7 @@ sudo nano /opt/zeek/etc/zeekctl.cfg
 sudo -i
 sudo nano .profile
 -add the following line at the end of the file under the line that starts with mesg
-/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/snap/bin:/opt/zeek/bin:/opt/zeek/bin
+export PATH=$PATH:/opt/zeek/bin
 ^x,y
 pwd
 tail -n 1 .profile
@@ -183,6 +183,10 @@ echo $PATH
 ## Deliverable 2.  The following console session shows how to use zeekctl to "deploy" or new configuration.  Deploy your configuration and provide a screenshot showing the successful deployment similar to the one below.
 * on zeek
 ```
-pwd
-
+zeekctl
+deploy
+status
 ```
+
+## Zeek Local Logs
+
