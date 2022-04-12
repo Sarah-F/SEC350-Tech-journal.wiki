@@ -239,9 +239,93 @@ sudo firewall-cmd --reload
 * on mgmt
 ```
 -go to chrome
--type 172.16.200.10:9000/systems/inputs into search bar
--scroll down to local inputs, Gelf Zeek, Manage Extractors, get started
--Add extractor, message ID
--In a separate tab type 172.16.200.10:9000 into chrome bar
-
+-type 172.16.200.10:9000/systems/indices into search bar
+-create new index, change the following settings
+--Title: ZeekIDS
+--Descripition: Gelf Logs from the zeek ids server
+--Index prefix: zeek
+-save
 ```
+## Create a Zeek IDS Stream
+* A Stream allows us to receive messages from a log source and direct them to a specific index with rules.  Here's a screenshot that creates the stream and points it to our new Index.
+*There will only be 1 rule.  If graylog sees a message from zeek with a field called tag with a value starting in zeek_, it will send this message to our index.
+* on mgmt, continuing in the same page we left off from
+```
+on graylog, click the streams tab, click create stream, change/add the following settings
+--Title: Zeek IDS Stream
+--Descripition: Gelf Logs from the zeek ids server
+--Index Set: ZeekIDS
+--click box that says'remove mathches from 'All messages' stream' (add blue check mark)
+-save
+-scroll down to the newly created Zeek IDS Stream, click manage rules, click add stream rule, change/add the following settings
+--Field: tag
+--Type: match regular expression
+--Value: zeek_*
+-save
+-click start stream
+```
+
+## Rsyslog on zeek
+*💡We are going to leverage rsyslog to send json formatted files to graylog on log01.  There are several steps to go through to make this happen.  Another alternative would be filebeat which you might explore for your final project.
+### rsyslog.conf
+* rsyslog drops its permissions after launch to such an extent that it cannot actually see zeeks logs, change the PrivDropToGroup line in  /etc/rsyslog.conf so that rsyslog runs as zeek.
+* on zeek
+```
+sudo nano /etc/rsyslog.conf
+-scroll down to the '$PrivDropToGroup syslog' line and change syslog to zeek
+^x,y
+```
+## rsyslog drop in file
+* The following drop-in file is not for the faint of heart. It was modified from a legacy graylog content pack to work with json.  If you reuse (and hopefully improve) the file, make sure to adjust your destination host.
+* on mgmt
+```
+open this link in chrome: https://raw.githubusercontent.com/gmcyber/sec350-share/main/rsyslog_00-zeek.conf
+putty into zeek box
+sudo -i
+cd /etc/rsyslog.d 
+sudo nano rsyslog_00-zeek.conf
+-copy the contents of the github link and paste it into the rsylog_00-zeek.conf file
+^x,y
+sudo systemctl restart rsyslog
+```
+
+## Deliverable 5.  Restart and status rsyslog, you may have a few errors regarding files that are not yet able to be tracked because they don't exist.  Provide a screenshot similar to the one below.
+* on zeek
+```
+sudo systemctl restart rsyslog
+sudo systemctl status rsyslog
+```
+
+## Deliverable 6.  SSH from traveler to jump and then cat the ssh.log on zeek.  Provide screenshots similar to the ones below.  Even though SSH is a secure protocol, zeek can tell if the attempt was successful.
+```
+* on traveler
+-putty into jump (use the edge. address, 10.0.17.117)
+*on mgmt, putty into zeek
+cd /opt/zeek/logs/current
+cat ssh.log
+```
+
+## Extracting the json from the message field
+* Head over to your new input, we are going to tell graylog to turn the json formatted syslog messages to something far more readable.
+* on mgmt01
+```
+-go to chrome
+-type 172.16.200.10:9000/systems/inputs into search bar
+-scroll down to gelf zeek, click manage extractors
+-in the add extractor section, click load message
+-go to message, click extractor type, select JSON, scroll to the bottom, add an extracotr title: zeek_extractor123
+---Make sure to set the extractor type to: JSON and the source field to: message.  Everything else is default.
+```
+
+## Displaying a zeek record in graylog
+* Deliverable 7.  Here's a zeek message, whose json data was successfully extracted.  Provide a screenshot similar to the one below.
+* on mgmt01
+```
+-go to chrome
+-type 172.16.200.10:9000/streams into search bar
+-scroll down and click on Zeek IDS Stream
+```
+
+## GrayLog TLS
+* 🔒You may have noted the "lock" in the instructor's screenshots.  This next section is worth 1 point.  Backup your graylog server configuration before you begin.
+* You will need to go through the key and csr generation process for log01 just like you did for nginx.  The following modifications were made to make graylog serve TLS instead of http on tcp/9000.
