@@ -29,3 +29,15 @@
 -save
 -click start stream
 ```
+
+Deliverable 1.  Create and then find an event you want to redirect to your new index.  Provide a screenshot similar to the one below that shows an invalid ssh login to nginx using a non existent user and the associated event as received by graylog.
+* on mgmt
+```
+-Putty into nginx
+-login using user 'baduser'
+-in mgmt, open chrome
+- go to https://172.16.200.10:9000
+- in the search bar next to the green magnifying glass type in baduser to narrow search results
+-take a screenshot of the logs and the failed ssh/putty
+
+```
