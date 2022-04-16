@@ -33,11 +33,19 @@
 Deliverable 1.  Create and then find an event you want to redirect to your new index.  Provide a screenshot similar to the one below that shows an invalid ssh login to nginx using a non existent user and the associated event as received by graylog.
 * on mgmt
 ```
--Putty into nginx
--login using user 'baduser'
--in mgmt, open chrome
-- go to https://172.16.200.10:9000
-- in the search bar next to the green magnifying glass type in baduser to narrow search results
--take a screenshot of the logs and the failed ssh/putty
+* Putty into nginx
+* login using user 'baduser'
+* in mgmt, open chrome
+* go to https://172.16.200.10:9000
+* in the search bar next to the green magnifying glass type in baduser to narrow search results
+* take a screenshot of the logs and the failed ssh/putty
+```
+* Create an authentication stream rule that captures failed ssh authentication events from vyos and linux systems.  You can begin by using the ID from the event you found and the "Test against Stream" Button like so.
+* on mgmt
+```
+* continuing on from where you left off at deliverable 2
+* click on the first log that says 'failed password for invalid user'
+* in the line with the envelope, click the 'Test Against Streams" dropdown menu, select authentication stream
 
 ```
+
