@@ -22,9 +22,6 @@
 --Index Set: authentification
 --click box that says 'remove mathches from 'All messages' stream' (add blue check mark)
 -save
-
-
-
 -scroll down to the newly created authentication, click manage rules, click add stream rule, change/add the following settings
 --Field: tag
 --Type: match regular expression
