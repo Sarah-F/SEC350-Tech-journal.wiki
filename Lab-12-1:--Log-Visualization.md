@@ -71,4 +71,14 @@
 * 💡Note that the errors for a valid and invalid user are slightly different.
 
 ## Deliverable 3.  Attempt to login locally via the nginx vmware console.  The associated log will not show up in the new data stream but it should show up in the default stream and index.  Figure out how to adjust your ruleset so that login failure events are shown for both local and remote logins.  Note the common fields in local and ssh events and adjust/simplify the ruleset accordingly. Provide a screenshot similar to the one below that shows the stream and the local login failure (1) and the ssh login failure(2).
+```
+* on ngix
+* do a failed log in
+* in mgmt, open chrome
+* go to https://172.16.200.10:9000
+* Go back to main graylog page
+* click the three lines in the top right hand corner
+* click streams
+* scroll down, click on the authentication stream
 
+```
