@@ -96,7 +96,7 @@ Open log01
 ```
 sudo -i
 nano /etc/rsyslog.conf
-#Uncomment 4 lines: 2 under Provides UDP syslog reception and 2 under UDP syslog reception
+#Uncomment 4 lines: 2 under Provides UDP syslog reception and 2 under Provides TCP syslog reception
 cd /etc/rsyslog.d/
 wget https://raw.githubusercontent.com/gmcyber/sec350-share/main/03-sec350.conf
 cat 03-sec350.conf
